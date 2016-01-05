@@ -1,3 +1,4 @@
+[[images/web_quick_query_top.png]]
 For query now is possible to use:
 
 1. ***Run nubmer*** (like ```4371```), the result is showing info for the run
