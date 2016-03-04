@@ -4,7 +4,6 @@
     - [Python:](Python basics)
     - CLI Basics
 
-* Database structure
 **Python API**:
     - [Connection](Connection)
     - [Python class structure](Python class structure)
@@ -15,6 +14,8 @@
     - [SQLAlchemy](SQLAlchemy)
     - [Logging](Logging)
     - [Performance](Performance)
+
 **Command line tools**
+    - [rcnd](rcnd)
 
 
