@@ -17,8 +17,7 @@ class Run(ModelBase):
 
 class ConditionType(ModelBase):
     name               # str(max 255) - A name of condition
-    value_type         # str(max 255) - Type name. One of XXX_FIELD (see  below)
-    is_many_per_run    # bool- True if the value is allowed many times per run
+    value_type         # str(max 255) - Type name. One of XXX_FIELD below
     values             # query[Condition] - query to look condition values for runs
 
     # Constants, used for declaration of value_type
