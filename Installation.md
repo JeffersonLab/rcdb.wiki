@@ -1,0 +1,45 @@
+###1. Get rcdb
+
+RCDB svn is:
+
+https://halldsvn.jlab.org/repos/trunk/online/daq/rcdb/rcdb
+
+
+###2. Set environment
+
+There are *environment.<your shell>* scripts, which automatically set
+environment variables for the of rcdb
+
+```bash
+source environment.bash
+```
+
+The script:
+
+- sets ***$RCDB_HOME*** - to RCDB root directory,
+- appends ***$PYTHONPATH*** - with $RCDB_HOME/python
+- appends ***$PATH*** - with rcdb bin folder
+
+
+### 3. Choose database
+
+The main database is considered to be MySQL in counting house. The connection string is:
+
+```
+mysql://rcdb:<pwd>@host_name/rcdb
+```
+
+SQLite database snapshot is also available:
+
+```
+/u/group/halld/Software/rcdb
+```
+
+
+### 4. To experiment
+To experiment with RCDB and examples below, there is create_empty_sqlite.py script in $RCDB_HOME/python folder.
+The script creates empty sqlite database. The usage is:
+
+```bash
+python $RCDB_HOME/python/create_empty_sqlite.py path_to_database.db
+```
