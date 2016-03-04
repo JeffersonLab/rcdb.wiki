@@ -1,6 +1,21 @@
 * [Introduction](Home)
 * Getting started & basic usage
-    1. [Installation](Installation)
-    2. [Python:](Python basics)
-    3. CLI Basics
-* Advanced & administration
+    - [Installation](Installation)
+    - [Python:](Python basics)
+    - CLI Basics
+
+Advanced & administration
+
+* Database structure
+* Advanced python:
+    - [Connection](Connection)
+    - [Python class structure](Python class structure)
+    - [Creating condition types](Creating condition types)
+    - [Adding condition values](Adding condition values)
+    - [Replacing previous values](Replacing previous values)
+    - [Saving configuration files](Saving configuration files)
+    - [SQLAlchemy](SQLAlchemy)
+    - [Logging](Logging)
+    - [Performance](Performance)
+
+
