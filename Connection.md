@@ -1,6 +1,3 @@
-
-## Connection 
-
 ```python
 db = RCDBProvider("sqlite:///example.db")
 ```
