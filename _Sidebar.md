@@ -4,10 +4,8 @@
     - [Python:](Python basics)
     - CLI Basics
 
-Advanced & administration
-
 * Database structure
-* Advanced python:
+**Python API**:
     - [Connection](Connection)
     - [Python class structure](Python class structure)
     - [Creating condition types](Creating condition types)
@@ -17,5 +15,6 @@ Advanced & administration
     - [SQLAlchemy](SQLAlchemy)
     - [Logging](Logging)
     - [Performance](Performance)
+**Command line tools**
 
 
