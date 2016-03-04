@@ -4,7 +4,7 @@
     - [Python:](Python basics)
     - CLI Basics
 
-**Python API**:
+**Python API**:  
     - [Connection](Connection)
     - [Python class structure](Python class structure)
     - [Creating condition types](Creating condition types)
