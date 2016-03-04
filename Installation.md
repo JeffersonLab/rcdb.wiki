@@ -21,9 +21,31 @@ The script:
 - appends ***$PATH*** - with rcdb bin folder
 
 
-####3. Choose database
+####3. Database connection
+
+One needs so called "connection string" in order to connect to database. For now we consider to use MySQL and SQLite databases. The connection strings for them are:
 
 The main database is considered to be MySQL in counting house. The connection string is:
+
+***MySQL***  
+```
+mysql://user_name:password@host:port/database
+```
+
+
+***SQLite***
+```
+sqlite:///path_to_file
+```
+
+**(!)** Note that because SQLite doesn't have user_name and password, it starts with three slashes ///.
+And thus there should be four slashes //// in absolute path to file.
+
+```
+sqlite:////home/user_name/rcdb.sqlite.db
+```
+
+
 
 ```
 mysql://rcdb:<pwd>@host_name/rcdb
