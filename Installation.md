@@ -5,6 +5,7 @@ RCDB svn is:
 https://halldsvn.jlab.org/repos/trunk/online/daq/rcdb/rcdb
 
 
+<br>
 ####2. Set environment
 
 There are *environment.<your shell>* scripts, which automatically set
@@ -21,11 +22,10 @@ The script:
 - appends ***$PATH*** - with rcdb bin folder
 
 
+<br>
 ####3. Database connection
 
 One needs so called "connection string" in order to connect to database. For now we consider to use MySQL and SQLite databases. The connection strings for them are:
-
-The main database is considered to be MySQL in counting house. The connection string is:
 
 ***MySQL***  
 ```
@@ -46,18 +46,7 @@ sqlite:////home/user_name/rcdb.sqlite.db
 ```
 
 
-
-```
-mysql://rcdb:<pwd>@host_name/rcdb
-```
-
-SQLite database snapshot is also available:
-
-```
-/u/group/halld/Software/rcdb
-```
-
-
+<br>
 #### 4. Experimenting
 To experiment with RCDB and examples below, there is create_empty_sqlite.py script in $RCDB_HOME/python folder.
 The script creates empty sqlite database. The usage is:
@@ -65,3 +54,4 @@ The script creates empty sqlite database. The usage is:
 ```bash
 python $RCDB_HOME/python/create_empty_sqlite.py path_to_database.db
 ```
+
