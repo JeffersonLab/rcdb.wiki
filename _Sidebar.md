@@ -1,8 +1,8 @@
-* [Introduction](Home)
-* Getting started & basic usage
-    - [Installation](Installation)
-    - [Python:](Python basics)
-    - CLI Basics
+[Introduction](Home)
+*Getting started & basic usage*:
+- [Installation](Installation)
+- [Python](Python basics)
+- [CLI Basics](rcnd)
 
 **Python API**:  
 - [Connection](Connection)
@@ -15,7 +15,7 @@
 - [Logging](Logging)
 - [Performance](Performance)
 
-**Command line tools**
+**Command line tools**:
 - [rcnd](rcnd)
 
 
