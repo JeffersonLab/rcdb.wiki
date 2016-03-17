@@ -3,7 +3,7 @@
    + [Run range](#run-range)
    + [No filtration](#no-filtration)
    + [Sort order](#sort-order)
-- [Iterating over runs and selecting any values](#iterating-over-runs-and-selecting-any-values)
+- [Iterating over runs and getting conditions](#iterating-over-runs-and-getting-conditions)
    + [Getting runs](#getting-runs)
    + [Get any condition of the run](#get-any-condition-of-the-run)
 - [Performance](#performance)
