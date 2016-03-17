@@ -1,5 +1,4 @@
-### HallD Data:
-To experiment with the examples of this page one can download daily recreated SQLite database:
+To experiment with the examples on this page, one can download daily recreated SQLite database:
 https://halldweb.jlab.org/dist/rcdb.sqlite
 
 Using connection string:  
