@@ -12,9 +12,11 @@ mysql://rcdb@hallddb.jlab.org/rcdb
 ```
 
 <br>
+<br>
 ### Selecting runs and getting values
 
-#### Get values fast
+<br>
+####Get values fast
 Suppose, one wants to get all event_count-s and beam_current-s for production runs:
 
 ```python
@@ -34,14 +36,16 @@ As the result one gets something like:
 ```
 The first column is a run number (we set ```insert_run_number=True``` above), and other columns are the conditions in a given order. 
 
-#### Run range
+<br>
+####Run range
 If one wants to apply a run range, say for a particular run period:
 ```python
 table = db.select_runs("@is_production", run_min=10000, run_max=20000)\
                .get_values(['event_count', 'beam_current'], insert_run_number=True)
 ```
 
-#### No filtration
+<br>
+####No filtration
 To get values for all runs without filtration a search pattern may be skipped:
 ```python
 table = db.select_runs(run_min=10000, run_max=20000)\
@@ -51,7 +55,8 @@ table = db.select_runs(run_min=10000, run_max=20000)\
 (note that parameter names are used here, so the python could figure function parameters out)
 
 
-#### Sort order
+<br>
+####Sort order
 The table is always sorted by run number. It is just a 'feature' of getting runs DB query (that is under the hood). However, the order in with run numbers are sorted could be changed:
 ```python
 table = db.select_runs(run_min=10000, run_max=20000, sort_desc=True)\
@@ -61,9 +66,12 @@ table = db.select_runs(run_min=10000, run_max=20000, sort_desc=True)\
 ```sort_desc=True``` - makes rows to be sorted by descending run_number
 
 
-
+<br>
+<br>
 ### Iterating over runs and selecting any values
-#### Getting runs
+
+<br>
+####Getting runs
 ```select_runs``` function returns ```RunSelectionResult``` object that contains all selected runs and some other information about how the runs where selected. The RunSelectionResult implements ```list``` interface returning ```Run`-s. Thus one can do:
 
 ```python
@@ -86,8 +94,9 @@ def get_condition(self, condition_name):
 def get_condition_value(self, condition_name): 
     # Gets the condition value if such condition exist or None
 ```
- 
-#### Get any condition for the run
+
+<br> 
+####Get any condition of the run
 So one can iterate selected runs and get any desired condition:
 
 ```python
@@ -98,6 +107,9 @@ for run in result:
     print run.get_condition_value('event_count')
 ```
 
+
+
+<br><br>
 ##Performance 
 
 In the performance point of view, the fastest way to get values by using
