@@ -27,7 +27,7 @@ mysql://rcdb@hallddb.jlab.org/rcdb
 ### Selecting runs and getting values
 
 <br>
-####Get values fast
+####Get values
 Suppose, one wants to get all event_count-s and beam_current-s for production runs:
 
 ```python
