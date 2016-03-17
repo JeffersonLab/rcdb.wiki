@@ -1,4 +1,4 @@
-- [Selecting runs and getting values])(#selecting-runs-and-getting-values)
+- [Selecting runs and getting values](#selecting-runs-and-getting-values)
 
 
 To experiment with the examples on this page, one can download daily recreated SQLite database:
