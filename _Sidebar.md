@@ -1,7 +1,8 @@
 [Introduction](Home)
 
-*Getting started & basic usage*:
+**Getting started & basic usage**:
 - [Installation](Installation)
+- [Select runs & get values](Select runs and get values)
 - [Python](Python basics)
 - [CLI Basics](rcnd)
 
