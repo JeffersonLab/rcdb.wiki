@@ -1,3 +1,4 @@
+**Contents:**  
 - [Selecting runs and getting values](#selecting-runs-and-getting-values)
    + [Get values](#get-values)
    + [Run range](#run-range)
@@ -8,6 +9,7 @@
    + [Get any condition of the run](#get-any-condition-of-the-run)
 - [Performance](#performance)
 
+-------
 
 To experiment with the examples on this page, one can download daily recreated SQLite database:
 https://halldweb.jlab.org/dist/rcdb.sqlite
