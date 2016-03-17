@@ -1,4 +1,12 @@
 - [Selecting runs and getting values](#selecting-runs-and-getting-values)
+   + [Get values](#get-values)
+   + [Run range](#run-range)
+   + [No filtration](#no-filtration)
+   + [Sort order](#sort-order)
+- [Iterating over runs and selecting any values](#iterating-over-runs-and-selecting-any-values)
+   + [Getting runs](#getting-runs)
+   + [Get any condition of the run](#get-any-condition-of-the-run)
+- [Performance](#performance)
 
 
 To experiment with the examples on this page, one can download daily recreated SQLite database:
