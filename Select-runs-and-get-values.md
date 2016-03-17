@@ -79,7 +79,7 @@ table = db.select_runs(run_min=10000, run_max=20000, sort_desc=True)\
 
 <br>
 <br>
-### Iterating over runs and selecting any values
+### Iterating over runs and getting conditions
 
 <br>
 ####Getting runs
@@ -95,6 +95,8 @@ for run in result:
 
 As one could guess the selected run numbers are printed as the result. 
 
+<br> 
+####Get any condition of the run
 ```Run``` has the next useful functions:
 
 ```python
@@ -106,8 +108,6 @@ def get_condition_value(self, condition_name):
     # Gets the condition value if such condition exist or None
 ```
 
-<br> 
-####Get any condition of the run
 So one can iterate selected runs and get any desired condition:
 
 ```python
