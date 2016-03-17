@@ -1,3 +1,4 @@
+### HallD Data:
 To experiment with the examples of this page one can download daily recreated SQLite database:
 https://halldweb.jlab.org/dist/rcdb.sqlite
 
@@ -11,15 +12,16 @@ Or connect to readonly mysql:
 mysql://rcdb@hallddb.jlab.org/rcdb
 ```
 
-
+<br>
 ### Selecting runs and getting values
 
-Supposing one wants to get all event_count-s and beam_current-s for production runs:
+####1.
+Suppose, one wants to get all event_count-s and beam_current-s for production runs:
 
 ```python
 import rcdb
 db = rcdb.RCDBProvider("mysql://rcdb@hallddb.jlab.org/rcdb")
-table = rcdb.select_runs("@is_production").get_values(['event_count', 'beam_current'], insert_run_number=True)
+table = db.select_runs("@is_production").get_values(['event_count', 'beam_current'], insert_run_number=True)
 print table
 ```
 
@@ -31,18 +33,55 @@ As the result one gets something like:
 ...
 ]
 ```
-Where the first column is a run number (we set ```insert_run_number=True``` above), and other columns are the conditions in the order we gave them. 
+The first column is a run number (we set ```insert_run_number=True``` above), and other columns are the conditions in a given order. 
 
+####2.
 If one wants to apply a run range, say for a particular run period:
 ```python
-table = rcdb.select_runs("@is_production", run_min=10000, run_max=20000)\
+table = db.select_runs("@is_production", run_min=10000, run_max=20000)\
                .get_values(['event_count', 'beam_current'], insert_run_number=True)
 ```
 
+####3.
 To get values for all runs without filtration a search pattern may be skipped:
 ```python
-table = rcdb.select_runs(run_min=10000, run_max=20000)\
+table = db.select_runs(run_min=10000, run_max=20000)\
                .get_values(['event_count', 'beam_current'], insert_run_number=True)
 ```
 
-(note that we use parameter names so that python could figure them out)
+(note that parameter names are used here, so the python could figure function parameters out)
+
+
+####4.
+The table is always sorted by run number. It is just a 'feature' of getting runs DB query (that is under the hood). However, the order in with run numbers are sorted could be changed:
+```python
+table = db.select_runs(run_min=10000, run_max=20000, sort_desc=True)\
+               .get_values(['event_count', 'beam_current'], insert_run_number=True)
+```
+
+```sort_desc=True``` - makes rows to be sorted by descending run_number
+
+
+<br>
+### Iterating over runs and selecting any values
+
+```select_runs``` function returns ```RunSelectionResult``` object that contains all selected runs and some other information about how the runs where selected. The RunSelectionResult implements ```list``` interface returning ```Run`-s. Thus one can do:
+
+```python
+import rcdb
+db = rcdb.RCDBProvider("mysql://rcdb@hallddb.jlab.org/rcdb")
+result = db.select_runs("@is_production")
+for run in result:
+    print run.number
+```
+
+As one could guess the selected run numbers are printed as the result. 
+
+```Run``` has the next useful functions:
+
+```python
+def get_conditions_by_name(self)               # Create and returns dictionary of condition.name -> condition
+def get_condition(self, condition_name):       # Gets Condition object by name if such name condition exist or None
+def get_condition_value(self, condition_name): # Gets the condition value if such condition exist or None
+```
+ 
