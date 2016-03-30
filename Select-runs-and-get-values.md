@@ -35,7 +35,8 @@ Suppose, one wants to get all event_count-s and beam_current-s for production ru
 ```python
 import rcdb
 db = rcdb.RCDBProvider("mysql://rcdb@hallddb.jlab.org/rcdb")
-table = db.select_runs("@is_production").get_values(['event_count', 'beam_current'], insert_run_number=True)
+table = db.select_runs("@is_production")
+          .get_values(['event_count', 'beam_current'], insert_run_number=True)
 print table
 ```
 
@@ -49,12 +50,26 @@ As the result one gets something like:
 ```
 The first column is a run number (we set ```insert_run_number=True``` above), and other columns are the conditions in a given order. 
 
+If one doesn't need a run number in the result table:
+```python
+table = db.select_runs("@is_production")
+          .get_values(['event_count', 'beam_current'])
+```
+
+A nice way to iterate the values:
+
+```python
+for row in table:
+    event_count, beam_current = tuple(row)
+    print event_count, beam_current
+```
+
 <br>
 ####Run range
 If one wants to apply a run range, say for a particular run period:
 ```python
-table = db.select_runs("@is_production", run_min=10000, run_max=20000)\
-               .get_values(['event_count', 'beam_current'], insert_run_number=True)
+table = db.select_runs("@is_production", 10000, 20000)\
+          .get_values(['event_count', 'beam_current'], True)
 ```
 
 <br>
