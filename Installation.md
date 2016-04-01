@@ -1,8 +1,10 @@
 ####1. Get rcdb
 
-RCDB svn is:
+Clone this repository:
 
-https://halldsvn.jlab.org/repos/trunk/online/daq/rcdb/rcdb
+```
+git clone https://github.com/JeffersonLab/rcdb.git
+```
 
 
 <br>
