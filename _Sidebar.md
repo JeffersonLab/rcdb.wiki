@@ -2,8 +2,8 @@
 
 **Getting started & basic usage**:
 - [Installation](Installation)
-- [Select runs & get values](Select runs and get values)
-- [Python](Python basics)
+- [Select runs & get values](Select runs and get values) (python)
+- [Add data](Python basics) (python)
 - [CLI Basics](rcnd)
 
 **Python API**:  
