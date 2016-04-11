@@ -34,7 +34,11 @@ Suppose, one wants to get all event_count-s and beam_current-s for production ru
 
 ```python
 import rcdb
+
+# Connect to database
 db = rcdb.RCDBProvider("mysql://rcdb@hallddb.jlab.org/rcdb")
+
+# Select runs and get values
 table = db.select_runs("@is_production")
           .get_values(['event_count', 'beam_current'], insert_run_number=True)
 print table
