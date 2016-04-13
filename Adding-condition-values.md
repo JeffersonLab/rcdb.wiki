@@ -1,6 +1,6 @@
 ## Add one or many condition values
 
-> To add data one have to create condition types first (defining name and value type) it can be done via python API (examples below) or with ```rcdn``` funtion. 
+> To add data one have to create condition types first (defining name and value type) it can be done via python API (examples below) or with ```rcdn``` funtion and is discussed in [previous chapter](Creating condition types)
 
 There are two functions to add condition values to DB. First one is:
 
@@ -26,6 +26,8 @@ name_values = [["name1",value1], ["name2",value2], ...]
 ```
 
 **(!) performance:** ```add_conditions``` tries to use as less transactions as possible to check and commit all values. So for it provides a big performance gain vs calling ```add_condition``` for each value separately
+
+Both functions have **replace**=False parameter. It is intended to have strictly one name-value for a run. API checks that there is **only one** value per run. When the value for the run exists and user tries to add different value then the old value is overwritten if ```replace=True``` or exception is raised if ```replace=False```
 
 ## Store different data types
 
