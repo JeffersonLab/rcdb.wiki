@@ -33,7 +33,7 @@ The example shows how to get values from RCDB:
 
 ```cpp
 // Connect
-Connection con("mysql://rcdb@hallddb/rcdb);
+Connection con("mysql://rcdb@hallddb/rcdb");
 
 // Get event_count for run 10173
 auto cnd = prov.GetCondition(10173, "event_count");
