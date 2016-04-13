@@ -1,4 +1,33 @@
-### Adding basic types: int, float, bool, string
+## Add one or many condition values
+
+> To add data one have to create condition types first (defining name and value type) it can be done via python API (examples below) or with ```rcdn``` funtion. 
+
+There are two functions to add condition values to DB. First one is:
+
+```python
+def add_condition(run, name, value, replace=False)
+```
+
+There is a common situation when one has a collection of values (E.g. after parsing a file), for this case there is a handy function
+
+```python
+def add_conditions(run, name_values, replace=False)
+```
+
+The ```name_values``` could be a dictionary or list of name-value pairs:
+
+```
+# dict
+name_values = {"name1":value1, "name2":value2, ...}
+# list of tuples
+name_values = [("name1",value1), ("name2",value2), ...]
+# list of lists
+name_values = [["name1",value1], ["name2",value2], ...]
+```
+
+## Store different data types
+
+### Basic types: int, float, bool, string
 
 To store basic types one of the fields should be used:
 
