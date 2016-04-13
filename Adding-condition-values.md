@@ -1,6 +1,6 @@
 ## Add condition values
 
-> A 'condition type' (defining name and type) must be created prior adding values. It is discussed in [previous chapter](Creating condition types)
+> A 'condition type' (defining name and type) must be created prior adding values. It is discussed in [previous chapter](Creating condition types) and is included in examples further in this chapters
 
 There are two functions to add condition values to DB. First one is:
 
