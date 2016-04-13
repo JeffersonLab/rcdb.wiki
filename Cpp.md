@@ -32,13 +32,18 @@ Build options:
 The example shows how to get values from RCDB:
 
 ```cpp
-Connection con("mysql://rcdb@hallddb/rcdb);    // Connect
+// Connect
+Connection con("mysql://rcdb@hallddb/rcdb);
 
-auto cnd = prov.GetCondition(10173, "event_count");  // Get event_count for run 10173
+// Get event_count for run 10173
+auto cnd = prov.GetCondition(10173, "event_count");
 
+// Check event_count has a value for the run
 if(!cnd) {
    std::cout<< "event_count condition is not set for the run"<<std::endl;
    return;
 }
+
+// Get value!
 event_count = cnd->ToInt();
 ```
