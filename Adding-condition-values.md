@@ -1,6 +1,6 @@
 ## Add one or many condition values
 
-> To add data one have to create condition types first (defining name and value type) it can be done via python API (examples below) or with ```rcdn``` funtion and is discussed in [previous chapter](Creating condition types)
+> A 'condition type' (defining name and type) must be created prior adding values. It is discussed in [previous chapter](Creating condition types)
 
 There are two functions to add condition values to DB. First one is:
 
