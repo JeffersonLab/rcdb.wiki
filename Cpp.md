@@ -4,8 +4,10 @@ C++ API allows one to read RCDB condition values for the run. It doesn't provide
 
 ##Installation
 
-TL; DR; version:
-C++ api is located in [$RCDB_HOME/cpp](https://github.com/JeffersonLab/rcdb/tree/master/cpp) directory. C++11 is required. To compile run scons
+TL; DR; version:  
+* C++ api is located in [$RCDB_HOME/cpp](https://github.com/JeffersonLab/rcdb/tree/master/cpp) directory. 
+* C++11 is required. 
+* To compile run scons:
 
 ```
 cd $RCDB_HOME/cpp
@@ -14,7 +16,11 @@ scons
 
 ---
 
-The build scripts outputs binaries to the same directory to the ```lib``` and ```bin``` folders. C++ API requires C++11 in order to compile. This means that probably minimum GCC version to be used is 4.8. 
+The build scripts outputs binaries to the same directory to the ```lib``` and ```bin``` folders. 
+
+If $RCDB_HOME/environment.yoursh script was sourced, it adjusts LD_LIBRARY and PATH variables to the output. 
+
+C++ API requires C++11 in order to compile. This means that probably minimum GCC version to be used is 4.8. 
 
 Build options:
 
@@ -23,3 +29,16 @@ Build options:
 
 ##Getting values
 
+The example shows how to get values from RCDB:
+
+```cpp
+Connection con("mysql://rcdb@hallddb/rcdb);    // Connect
+
+auto cnd = prov.GetCondition(10173, "event_count");  // Get event_count for run 10173
+
+if(!cnd) {
+   std::cout<< "event_count condition is not set for the run"<<std::endl;
+   return;
+}
+event_count = cnd->ToInt();
+```
