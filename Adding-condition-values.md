@@ -1,4 +1,4 @@
-## Add one or many condition values
+## Add condition values
 
 > A 'condition type' (defining name and type) must be created prior adding values. It is discussed in [previous chapter](Creating condition types)
 
@@ -27,7 +27,24 @@ name_values = [["name1",value1], ["name2",value2], ...]
 
 **(!) performance:** ```add_conditions``` tries to use as less transactions as possible to check and commit all values. So for it provides a big performance gain vs calling ```add_condition``` for each value separately
 
-Both functions have **replace**=False parameter. It is intended to have strictly one name-value for a run. API checks that there is **only one** value per run. When the value for the run exists and user tries to add different value then the old value is overwritten if ```replace=True``` or exception is raised if ```replace=False```
+### Replacing values
+What if the condition value for this run with this name already exists in the DB?
+
+In general, to replace value ```replace=True``` parameter should be passed to ```add_condition``` or ```add_conditions```.
+
+If run has this condition, with the same value and time, exception is not raised and function does nothing.
+
+Example:
+
+```python
+db.add_condition(1, "event_count", 1000)                  # First addition to DB
+db.add_condition(1, "event_count", 1000)                  # Ok. Do nothing, such value already exists
+db.add_condition(1, "event_count", 2222)                  # Error. OverrideConditionValueError
+db.add_condition(1, "event_count", 2222, replace=True)    # Ok. Replacing existing value
+print(db.get_condition(1, "event_count"))
+#   value: 2222
+#   time:  None
+```
 
 ## Store different data types
 
