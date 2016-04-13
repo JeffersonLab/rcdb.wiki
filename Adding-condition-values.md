@@ -8,7 +8,7 @@ There are two functions to add condition values to DB. First one is:
 def add_condition(run, name, value, replace=False)
 ```
 
-There is a common situation when one has a collection of values (E.g. after parsing a file), for this case there is a handy function
+There is a common situation when one has a collection of values (E.g. after parsing a file), for this case there is a handy function that allows to add many conditions values at one time.
 
 ```python
 def add_conditions(run, name_values, replace=False)
@@ -16,7 +16,7 @@ def add_conditions(run, name_values, replace=False)
 
 The ```name_values``` could be a dictionary or list of name-value pairs:
 
-```
+```python
 # dict
 name_values = {"name1":value1, "name2":value2, ...}
 # list of tuples
@@ -24,6 +24,8 @@ name_values = [("name1",value1), ("name2",value2), ...]
 # list of lists
 name_values = [["name1",value1], ["name2",value2], ...]
 ```
+
+**(!) performance:** ```add_conditions``` tries to use as less transactions as possible to check and commit all values. So for it provides a big performance gain vs calling ```add_condition``` for each value separately
 
 ## Store different data types
 
