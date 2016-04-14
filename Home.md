@@ -12,7 +12,7 @@ The interfaces available are:
 One can visit HallD RCDB Web site as demo:
 https://halldweb.jlab.org/rcdb/
 
-Demo SQLite database is available here:
+Daily updated SQLite database is available here:
 https://halldweb.jlab.org/dist/rcdb.sqlite
 
 ##Conditions
