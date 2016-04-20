@@ -28,7 +28,7 @@
 **[Development](Development)**
 
 **DAQ**:
-- [Overview](Daq_Overview)
-- [CODA log parser](Daq_CodaParser)
-- [EPICS](Daq_Epics)
-- [Config parser](Daq_ConfigParser)
+- [Overview](DaqOverview)
+- [CODA log parser](DaqCodaParser)
+- [EPICS](DaqEpics)
+- [Config parser](DaqConfigParser)
