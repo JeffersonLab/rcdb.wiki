@@ -1,6 +1,6 @@
-Queries allow to select runs using simple python logic 'if syntax'. Condition names and aliases are used variables. Queries are used in web GUI, python API and CLI interfaces. Here are examples:
+Queries allow to select runs using simple 'python if syntax'. Condition names and aliases are used as variables. Queries could used in web GUI, python API and CLI . Here are examples:
 
-Here is example of query to get production runs beam current around 100 uA and 'BCAL' in run_config ( here 'BCAL' is a detector / subsystem in HallD and run_config is a name of a configuration file):
+Query to get production runs beam current around 100 uA and 'BCAL' in run_config ( here 'BCAL' is a detector / subsystem in HallD and run_config is a name of a configuration file):
 
 General/web site query:
 ```
