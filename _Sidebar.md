@@ -3,6 +3,7 @@
 **Getting started & basic usage**:
 - [Installation](Installation)
 - [Select runs & get values](Select runs and get values) (python)
+- [Query syntax](Query syntax)
 - [Add data](Python basics) (python)
 - [CLI Basics](rcnd)
 
