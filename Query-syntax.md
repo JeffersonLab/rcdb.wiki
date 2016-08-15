@@ -45,12 +45,12 @@ Concise version is:
 
 ## Aliases
 
-One may notice @is_production in the query example above. ```@``` means 'alias' - predefined set of conditions comparison. For example for HallD @is_production is given as:
+One may notice ```@is_production``` in the query example above. ```@``` means 'alias' - predefined set of conditions. For example for HallD ```@is_production``` alias is given as:
 
 ```python
 run_type in ['hd_all.tsg', 'hd_all.tsg_ps', 'hd_all.bcal_fcal_st.tsg'] and
-                                             beam_current > 2 and
-                                             event_count > 500000 and
-                                             solenoid_current > 100 and
-                                             collimator_diameter != 'Blocking'
+beam_current > 2 and
+event_count > 500000 and
+solenoid_current > 100 and
+collimator_diameter != 'Blocking'
 ```
