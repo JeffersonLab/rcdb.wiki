@@ -1,11 +1,13 @@
 Queries allow to select runs using simple 'python if syntax'. Condition names and aliases are used as variables. Queries are implemented in web GUI, python API and CLI . 
 
-**Example.** Query to get production runs beam current around 100 uA and 'BCAL' in run_config ( here 'BCAL' is a detector / subsystem in HallD and run_config is a name of a configuration file):
+**Example.** Query to get production runs with beam current around 100 uA and 'BCAL' in run_config ( here 'BCAL' is a detector / subsystem in HallD and run_config is a name of a configuration file):
 
 General/web site query:
 ```
 @is_production   and   80 < beam_current < 120   and   'BCAL' in run_config
 ```
+
+[The result of the query on HallD website](https://halldweb.jlab.org/rcdb/runs/search?runFrom=10000&runTo=20000&q=%40is_production+++and+++80+%3C+beam_current+%3C+120+++and+++%27BCAL%27+in+run_config)
 
 Queries syntax are the same across API-s (which supports queries at all)
 
