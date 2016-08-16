@@ -1,22 +1,22 @@
-Queries allow to select runs using simple 'python if syntax'. Condition names and aliases are used as variables. Queries could used in web GUI, python API and CLI . Here are examples:
+Queries allow to select runs using simple 'python if syntax'. Condition names and aliases are used as variables. Queries are implemented in web GUI, python API and CLI . 
 
-Query to get production runs beam current around 100 uA and 'BCAL' in run_config ( here 'BCAL' is a detector / subsystem in HallD and run_config is a name of a configuration file):
+**Example **. Query to get production runs beam current around 100 uA and 'BCAL' in run_config ( here 'BCAL' is a detector / subsystem in HallD and run_config is a name of a configuration file):
 
 General/web site query:
 ```
-@is_production   and   120 > beam_current > 80   and   'BCAL' in run_config
+@is_production   and   80 < beam_current < 120   and   'BCAL' in run_config
 ```
 
 Queries syntax are the same across API-s (which supports queries at all)
 
 python:  
 ```python
-runs = db.select_runs("@is_production and 120 > beam_current > 80 and 'BCAL' in run_config")
+runs = db.select_runs("@is_production and 80 < beam_current < 120 and 'BCAL' in run_config")
 ```
 
 CLI:  
 ```bash
->>rcdb sel "@is_production and 120 > beam_current > 80 and 'BCAL' in run_config"
+>>rcdb sel "@is_production and 80 < beam_current < 120 and 'BCAL' in run_config"
 ```
 
 ## Syntax
@@ -29,14 +29,14 @@ Concise version is:
 
 * ```or```, ```and```, ```not``` for logic operators (||, &&, ! in C++)
 
-* ```in``` operator to check for arrays, (arrays are in square braces ```[]```):
+* ```in``` operator is to check a value or a subarray is present in the array, (arrays or lists in python can be given in square braces ```[]```):
     
     ```python
     5 in radiator_id
-    radiator_id in [5,6,12]
+    radiator_id in [5, 6, 12]
     ```
 
-* strings must be in ```'``` - single braces. ```==``` compares two strings, ```in``` operator works for substrings:
+* strings must be enclosed in ```'``` - single braces. ```==```, ```!=``` operators can be used to compare two strings, ```in``` operator works for substrings and letters:
 
     ```python
     run_config == 'FCAL_BCAL_PS_m7.conf'
