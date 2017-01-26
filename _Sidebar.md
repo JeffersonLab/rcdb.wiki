@@ -15,6 +15,7 @@
 - [Saving files](Saving configuration files)
 - [SQLAlchemy](SQLAlchemy)
 - [Logging](Logging)
+
 - [Performance](Performance)
 
 **C++ API**:
@@ -30,6 +31,7 @@
 
 **DAQ**:
 - [Overview](DaqOverview)
+- [DB Installation](DbInstallation)
 - [CODA log parser](DaqCodaParser)
 - [EPICS](DaqEpics)
 - [Config parser](DaqConfigParser)
