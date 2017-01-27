@@ -31,7 +31,7 @@
 
 **DAQ**:
 - [Overview](DaqOverview)
-- [DB Installation](DbInstallation)
+- [DB Installation](Database-Installation)
 - [CODA log parser](DaqCodaParser)
 - [EPICS](DaqEpics)
 - [Config parser](DaqConfigParser)
