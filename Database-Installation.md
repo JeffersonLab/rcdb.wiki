@@ -1,28 +1,57 @@
+##Prerequisites
+In order to do the steps below one has to set environment variables as it is
+[described in RCDB installation section](Installation). `RCDB_CONNECTION` should be set also (see below). 
 
-##Setup environment
+Lets assume that one wants to install RCDB to the following database:
 
-To setup environment automatically one just sources one of `environment.XXX` script located in rcdb root directory. 
+* database location: `localhost`
+* database name: `rcdb`
+* database user name: `rcdb`
+* database user password: `password` 
 
-```	
-source environment.bash      # for bash
-source environment.csh       # for csh
-source environment.zsh       # for zsh
-source environment.fish      # for fish
+then the connection string should be
+
+```
+mysql://rcdb:password@localhost/rcdb
 ```
 
+and 
 
+```bash
+export RCDB_CONNECTION='mysql://rcdb:password@localhost/rcdb'
+```
 
-##Create MySQL(MariaDB) database
+##Create MySQL database
+(RCDB is also tested for MariaDB. RCDB should also work with other MySQL forks while it isn't tested)
  
 Create database structure: 
- 
-    mysql -u root -p < schema.mysql.sql
+
+```bash
+cd $RCDB_HOME/sql
+mysql -u root -p < schema.mysql.sql
+```
     
-Create user and give privilegies:
-    
-    mysql -u root -p
-    CREATE USER rcdb;
-    GRANT ALL PRIVILEGES ON rcdb.* TO 'rcdb'@'localhost';
+Create user and give privileges:
+
+```bash    
+mysql -u root -p
+```
+
+```sql
+CREATE USER 'rcdb'@'localhost' IDENTIFIED BY 'password';
+GRANT ALL PRIVILEGES ON rcdb.* TO 'rcdb'@'localhost';
+```
+
+## Update database to the latest version
+
+RCDB uses [Alembic](https://pypi.python.org/pypi/alembic) to track and update database version. So after creating db scheme one has to run alembic to upgrade DB to the latest version:
+
+```bash
+cd $RCDB_HOME
+alembic upgrade head
+```
+
+After this the database is of the latest version and is ready to be used
 
 
 
