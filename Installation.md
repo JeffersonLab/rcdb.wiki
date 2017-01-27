@@ -10,11 +10,11 @@ git clone https://github.com/JeffersonLab/rcdb.git
 <br>
 ####2. Set environment
 
-There are *environment.<your shell>* scripts, which automatically set
+There are *environment.\<your shell\>* scripts, which automatically set
 environment variables for the of rcdb
 
 ```bash
-source environment.bash
+source environment.bash   # for bash
 ```
 
 The script:
