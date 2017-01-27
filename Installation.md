@@ -17,7 +17,7 @@ environment variables for the of rcdb
 source environment.bash   # for bash
 ```
 
-The script sets ***$RCDB_HOME*** to RCDB root directory, appends ***$PYTHONPATH*** and ***$PATH***. The full list of variables set by the script (and a way to set them manually) is below. 
+The script sets ***$RCDB_HOME*** to RCDB root directory, appends ***$PYTHONPATH*** and ***$PATH***. The full list of variables set by the script and how to set them manually one can [read below](#setup-environment-manually). 
 
 <br>
 ####3. Database connection
