@@ -44,12 +44,15 @@ sqlite:////home/user_name/rcdb.sqlite.db
 
 
 ***RCDB_CONNECTION***
+
 The common way of different parts of RCDB to know the connection string is to set RCDB_CONNECTION environment variable:
 
 ```bash
 #bash: 
 export RCDB_CONNECTION="mysql://rcdb@hallddb.jlab.org/rcdb"
 ```
+
+The other common way is to set `-c \<connection string\>` key
 
 
 <br>
