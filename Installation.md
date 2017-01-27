@@ -42,7 +42,7 @@ And thus there should be four slashes //// in absolute path to file.
 sqlite:////home/user_name/rcdb.sqlite.db
 ```
 
-
+<br>
 ***RCDB_CONNECTION***
 
 The common way of different parts of RCDB to know the connection string is to set RCDB_CONNECTION environment variable:
