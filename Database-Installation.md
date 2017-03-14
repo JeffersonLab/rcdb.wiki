@@ -24,7 +24,7 @@ export RCDB_CONNECTION='mysql://rcdb:password@localhost/rcdb'
 ## Create MySQL database  
 (RCDB is tested for MySQL and MariaDB. Also RCDB should work with other MySQL forks while it hasn't been tested)
  
-1. Create a user and give it privileges:
+1. Create DB(aka schema) and a user with privileges:
 
     ```bash    
     mysql -u root -p
@@ -33,6 +33,7 @@ export RCDB_CONNECTION='mysql://rcdb:password@localhost/rcdb'
     > note that by default for MariaDB one have to be root to login mysql as root. So it is something like `sudo mysql -u root -p` for MariaDB 
 
     ```sql
+    CREATE SCHEMA rcdb;
     CREATE USER 'rcdb'@'localhost' IDENTIFIED BY 'password';
     GRANT ALL PRIVILEGES ON rcdb.* TO 'rcdb'@'localhost';
     ```
