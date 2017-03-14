@@ -1,4 +1,5 @@
-## RCDB  
+## RCDB
+
 Run Configuration/Conditions Database (RCDB) stores run related information and conditions. It uses MySQL or SQLite databases to store information about runs and provides interfaces to search runs, manage data, automatic CODA integration, etc. 
 
 The interfaces available are:
@@ -8,14 +9,18 @@ The interfaces available are:
 - C++ API
 - Possibly JAVA API
 
-####Demo:
+
+#### Demo:
+
 One can visit HallD RCDB Web site as demo:
 https://halldweb.jlab.org/rcdb/
 
 Daily updated SQLite database is available here:
 https://halldweb.jlab.org/dist/rcdb.sqlite
 
+
 ##Conditions
+
 Run conditions is the way to store information related to a run (which is identified by run_number everywhere).
 From a simplistic point of view, run conditions are presented in RCDB as **name**-**value** pairs attached to a run number. For example, **event_count** = **1663** for run **100**.
 
@@ -40,6 +45,7 @@ for run in result:
 ```
 
 CLI:
+
 ```bash
 export RCDB_CONNECTION=mysql://rcdb@localhost/rcdb
 rcnd --help                            # Gives you self descriptive help
