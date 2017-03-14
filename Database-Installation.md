@@ -22,27 +22,29 @@ export RCDB_CONNECTION='mysql://rcdb:password@localhost/rcdb'
 ```
 
 ## Create MySQL database  
-(RCDB is also tested for MariaDB. RCDB should also work with other MySQL forks while it isn't tested)
+(RCDB is tested for MySQL and MariaDB. Also RCDB should work with other MySQL forks while it hasn't been tested)
  
-Create database structure: 
+1. Create a user and give it privileges:
 
-```bash
-cd $RCDB_HOME/python
-python 
-```
+    ```bash    
+    mysql -u root -p
+    ```
+
+    > note that by default for MariaDB one have to be root to login mysql as root. So it is something like `sudo mysql -u root -p` for MariaDB 
+
+    ```sql
+    CREATE USER 'rcdb'@'localhost' IDENTIFIED BY 'password';
+    GRANT ALL PRIVILEGES ON rcdb.* TO 'rcdb'@'localhost';
+    ```
+
+2. Create database structure: 
+
+    ```bash
+    python $RCDB_HOME/python/create_empty_db.py -c mysql://rcdb:password@localhost/rcdb
+    ```
     
-Create a user and give it privileges:
-
-```bash    
-mysql -u root -p
-```
-
-> note that by default for MariaDB one have to be root to login mysql as root. So it is something like `sudo mysql -u root -p` for MariaDB 
-
-```sql
-CREATE USER 'rcdb'@'localhost' IDENTIFIED BY 'password';
-GRANT ALL PRIVILEGES ON rcdb.* TO 'rcdb'@'localhost';
-```
+    The script will make you to add `--i-am-sure` flag
+    
 
 ## Update database to the latest version  
 
