@@ -54,8 +54,8 @@ export RCDB_CONNECTION="mysql://rcdb@hallddb.jlab.org/rcdb"
 The other common way is to set `-c \<connection string\>` key
 
 
-<br>  
-#### 4. Experimenting
+<br>   
+#### 4. Experimenting  
 
 To experiment with RCDB and examples below, there is create_empty_sqlite.py script in $RCDB_HOME/python folder.
 The script creates empty sqlite database. The usage is:
