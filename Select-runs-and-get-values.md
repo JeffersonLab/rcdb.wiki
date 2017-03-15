@@ -26,9 +26,11 @@ mysql://rcdb@hallddb.jlab.org/rcdb
 
 <br>
 <br>
+
 ### Selecting runs and getting values
 
 <br>
+
 ####Get values
 Suppose, one wants to get all event_count-s and beam_current-s for production runs:
 
@@ -36,6 +38,7 @@ Suppose, one wants to get all event_count-s and beam_current-s for production ru
 import rcdb
 
 # Connect to database
+
 db = rcdb.RCDBProvider("mysql://rcdb@hallddb.jlab.org/rcdb")
 
 # Select runs and get values
@@ -69,6 +72,7 @@ for row in table:
 ```
 
 <br>
+
 ####Run range
 If one wants to apply a run range, say for a particular run period:
 ```python
@@ -77,6 +81,7 @@ table = db.select_runs("@is_production", 10000, 20000)\
 ```
 
 <br>
+
 ####No filtration
 To get values for all runs without filtration a search pattern may be skipped:
 ```python
@@ -88,6 +93,7 @@ table = db.select_runs(run_min=10000, run_max=20000)\
 
 
 <br>
+
 ####Sort order
 The table is always sorted by run number. It is just a 'feature' of getting runs DB query (that is under the hood). However, the order in with run numbers are sorted could be changed:
 ```python
@@ -100,9 +106,11 @@ table = db.select_runs(run_min=10000, run_max=20000, sort_desc=True)\
 
 <br>
 <br>
+
 ### Iterating over runs and getting conditions
 
 <br>
+
 ####Getting runs
 ```select_runs``` function returns ```RunSelectionResult``` object that contains all selected runs and some other information about how the runs where selected. The RunSelectionResult implements ```list``` interface returning ```Run`-s. Thus one can do:
 
@@ -117,6 +125,7 @@ for run in result:
 As one could guess the selected run numbers are printed as the result. 
 
 <br> 
+
 ####Get any condition of the run
 ```Run``` has the next useful functions:
 
@@ -142,6 +151,7 @@ for run in result:
 
 
 <br><br>
+
 ##Performance 
 
 In the performance point of view, the fastest way to get values by using
