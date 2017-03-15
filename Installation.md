@@ -6,8 +6,7 @@ Clone this repository:
 git clone https://github.com/JeffersonLab/rcdb.git
 ```
 
-
-<br>
+<br>  
 #### 2. Set environment
 
 There are *environment.\<your shell\>* scripts, which automatically set
@@ -19,7 +18,7 @@ source environment.bash   # for bash
 
 The script sets ***$RCDB_HOME*** to RCDB root directory, appends ***$PYTHONPATH*** and ***$PATH***. The full list of variables set by the script and how to set them manually one can [read below](#setup-environment-manually). 
 
-<br>
+<br>  
 #### 3. Database connection
 
 One needs so called "connection string" in order to connect to database. For now we consider to use MySQL and SQLite databases. The connection strings for them are:
@@ -42,8 +41,8 @@ And thus there should be four slashes //// in absolute path to file.
 sqlite:////home/user_name/rcdb.sqlite.db
 ```
 
-<br>
-***RCDB_CONNECTION***
+<br>  
+***RCDB_CONNECTION***  
 
 The common way of different parts of RCDB to know the connection string is to set RCDB_CONNECTION environment variable:
 
@@ -55,8 +54,9 @@ export RCDB_CONNECTION="mysql://rcdb@hallddb.jlab.org/rcdb"
 The other common way is to set `-c \<connection string\>` key
 
 
-<br>
+<br>  
 #### 4. Experimenting
+
 To experiment with RCDB and examples below, there is create_empty_sqlite.py script in $RCDB_HOME/python folder.
 The script creates empty sqlite database. The usage is:
 
