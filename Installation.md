@@ -1,4 +1,4 @@
-####1. Get rcdb
+#### 1. Get rcdb
 
 Clone this repository:
 
@@ -8,7 +8,7 @@ git clone https://github.com/JeffersonLab/rcdb.git
 
 
 <br>
-####2. Set environment
+#### 2. Set environment
 
 There are *environment.\<your shell\>* scripts, which automatically set
 environment variables for the of rcdb
@@ -20,7 +20,7 @@ source environment.bash   # for bash
 The script sets ***$RCDB_HOME*** to RCDB root directory, appends ***$PYTHONPATH*** and ***$PATH***. The full list of variables set by the script and how to set them manually one can [read below](#setup-environment-manually). 
 
 <br>
-####3. Database connection
+#### 3. Database connection
 
 One needs so called "connection string" in order to connect to database. For now we consider to use MySQL and SQLite databases. The connection strings for them are:
 
@@ -71,7 +71,8 @@ https://halldweb.jlab.org/dist/rcdb.sqlite
 <br>
 <br>
 <br>
-----------------------
+
+----------------------  
 ### Setup environment manually
 
 If one needs to setup environment variables ***manually***, here is the list of variables, `environment.XXX` scripts set:
