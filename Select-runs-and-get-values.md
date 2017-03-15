@@ -112,7 +112,7 @@ table = db.select_runs(run_min=10000, run_max=20000, sort_desc=True)\
 
 <br>
 
-####Getting runs  
+#### Getting runs  
 ```select_runs``` function returns ```RunSelectionResult``` object that contains all selected runs and some other information about how the runs where selected. The RunSelectionResult implements ```list``` interface returning ```Run`-s. Thus one can do:
 
 ```python
@@ -127,7 +127,7 @@ As one could guess the selected run numbers are printed as the result.
 
 <br> 
 
-####Get any condition of the run  
+#### Get any condition of the run  
 ```Run``` has the next useful functions:
 
 ```python
@@ -153,7 +153,7 @@ for run in result:
 
 <br><br>
 
-##Performance  
+## Performance  
 
 In the performance point of view, the fastest way to get values by using
 ```
