@@ -4,11 +4,11 @@
 
 - [Installation](Installation)
 
-- [Select runs & get values](Select runs and get values) (python)
+- [Select runs & get values](Select-runs-and-get-values) (python)
 
-- [Query syntax](Query syntax)
+- [Query syntax](Query-syntax)
 
-- [Add data](Python basics) (python)
+- [Add data](Python-basics) (python)
 
 - [CLI Basics](rcnd)
 
