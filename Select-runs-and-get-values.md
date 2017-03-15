@@ -39,11 +39,9 @@ Suppose, one wants to get all event_count-s and beam_current-s for production ru
 import rcdb
 
 # Connect to database
-
 db = rcdb.RCDBProvider("mysql://rcdb@hallddb.jlab.org/rcdb")
 
 # Select runs and get values
-
 table = db.select_runs("@is_production")\
           .get_values(['event_count', 'beam_current'], insert_run_number=True)
 print table
@@ -57,9 +55,9 @@ As the result one gets something like:
 ...
 ]
 ```
-The first column is a run number (we set ```insert_run_number=True``` above), and other columns are the conditions in a given order. 
+The first column is a run number (we set ```insert_run_number=True``` above). The other two columns are 'event_count' and 'beam_current' as we gave it above. 
 
-If one doesn't need a run number in the result table:
+If run number is not needed ```insert_run_number``` may be skipped:
 ```python
 table = db.select_runs("@is_production")
           .get_values(['event_count', 'beam_current'])
