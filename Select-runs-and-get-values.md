@@ -31,7 +31,8 @@ mysql://rcdb@hallddb.jlab.org/rcdb
 
 <br>
 
-####Get values
+#### Get values
+
 Suppose, one wants to get all event_count-s and beam_current-s for production runs:
 
 ```python
@@ -42,6 +43,7 @@ import rcdb
 db = rcdb.RCDBProvider("mysql://rcdb@hallddb.jlab.org/rcdb")
 
 # Select runs and get values
+
 table = db.select_runs("@is_production")\
           .get_values(['event_count', 'beam_current'], insert_run_number=True)
 print table
@@ -73,7 +75,8 @@ for row in table:
 
 <br>
 
-####Run range
+#### Run range
+
 If one wants to apply a run range, say for a particular run period:
 ```python
 table = db.select_runs("@is_production", 10000, 20000)\
@@ -82,7 +85,7 @@ table = db.select_runs("@is_production", 10000, 20000)\
 
 <br>
 
-####No filtration
+#### No filtration  
 To get values for all runs without filtration a search pattern may be skipped:
 ```python
 table = db.select_runs(run_min=10000, run_max=20000)\
@@ -94,7 +97,7 @@ table = db.select_runs(run_min=10000, run_max=20000)\
 
 <br>
 
-####Sort order
+#### Sort order  
 The table is always sorted by run number. It is just a 'feature' of getting runs DB query (that is under the hood). However, the order in with run numbers are sorted could be changed:
 ```python
 table = db.select_runs(run_min=10000, run_max=20000, sort_desc=True)\
@@ -111,7 +114,7 @@ table = db.select_runs(run_min=10000, run_max=20000, sort_desc=True)\
 
 <br>
 
-####Getting runs
+####Getting runs  
 ```select_runs``` function returns ```RunSelectionResult``` object that contains all selected runs and some other information about how the runs where selected. The RunSelectionResult implements ```list``` interface returning ```Run`-s. Thus one can do:
 
 ```python
@@ -126,7 +129,7 @@ As one could guess the selected run numbers are printed as the result.
 
 <br> 
 
-####Get any condition of the run
+####Get any condition of the run  
 ```Run``` has the next useful functions:
 
 ```python
@@ -152,7 +155,7 @@ for run in result:
 
 <br><br>
 
-##Performance 
+##Performance  
 
 In the performance point of view, the fastest way to get values by using
 ```
