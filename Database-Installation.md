@@ -1,6 +1,5 @@
 ## Prerequisites  
-In order to do the steps below one has to set environment variables as it is
-[described in RCDB installation section](Installation). `RCDB_CONNECTION` should be set also (see below). 
+> Evironment variables have to be set. TL;DR; run environment.* script in the RCDB_HOME directory [More details here](Installation). `RCDB_CONNECTION` must also be set (see below). 
 
 Lets assume that one wants to install RCDB to the following database:
 
@@ -9,13 +8,13 @@ Lets assume that one wants to install RCDB to the following database:
 * database user name: `rcdb`
 * database user password: `password` 
 
-then the connection string should be
+then the connection string is
 
 ```
 mysql://rcdb:password@localhost/rcdb
 ```
 
-and 
+and ```RCDB_CONNECTION``` must be: 
 
 ```bash
 export RCDB_CONNECTION='mysql://rcdb:password@localhost/rcdb'
@@ -30,7 +29,7 @@ export RCDB_CONNECTION='mysql://rcdb:password@localhost/rcdb'
     mysql -u root -p
     ```
 
-    > note that by default for MariaDB one have to be root to login mysql as root. So it is something like `sudo mysql -u root -p` for MariaDB 
+    > note, that root privileges are required to run ```mysql - u root ...``` for MariaDB by default. Run something like `sudo mysql -u root -p` for MariaDB
 
     ```sql
     CREATE SCHEMA rcdb;
@@ -38,25 +37,19 @@ export RCDB_CONNECTION='mysql://rcdb:password@localhost/rcdb'
     GRANT ALL PRIVILEGES ON rcdb.* TO 'rcdb'@'localhost';
     ```
 
-2. Create database structure: 
+## Create or update DB structure
 
-    ```bash
-    python $RCDB_HOME/python/create_empty_db.py -c mysql://rcdb:password@localhost/rcdb
-    ```
-    
-    The script will make you to add `--i-am-sure` flag
-    
+Both creating schema for the first time for a fresh database or updating the existing schema is done with
+[Alembic](https://pypi.python.org/pypi/alembic)
 
-## Update database to the latest version  
-
-RCDB uses [Alembic](https://pypi.python.org/pypi/alembic) to track and update database version. After creating db scheme one has to run alembic to upgrade DB to the latest version:
+Just run:
 
 ```bash
 cd $RCDB_HOME
-alembic upgrade head
+./alembic_rcdb upgrade head
 ```
 
-After this the database is of the latest version and is ready to be used
+> Since there where problems with installing alembic on some machines in counting house RCDB ships a copy of it within itself; `alembic_rcdb` command runs this embedded alembic version. 
 
 
 
