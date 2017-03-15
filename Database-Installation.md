@@ -1,5 +1,7 @@
 ## Prerequisites  
-> Evironment variables have to be set. TL;DR; run environment.* script in the RCDB_HOME directory [More details here](Installation). `RCDB_CONNECTION` must also be set (see below). 
+> Evironment variables have to be set.  
+    TL;DR; run environment.* script in the RCDB_HOME directory ([more details](Installation)).  
+    `RCDB_CONNECTION` must also be set (see below). 
 
 Lets assume that one wants to install RCDB to the following database:
 
