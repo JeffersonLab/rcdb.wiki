@@ -1,8 +1,9 @@
-##RCDB C++ API overview
+## RCDB C++ API overview
 
 C++ API allows one to read RCDB condition values for the run. It doesn't provide possibility of run selection queries at this point. Also it requires C++11 to compile. 
 
-##Installation
+
+## Installation
 
 TL; DR; version:  
 * C++ api is located in [$RCDB_HOME/cpp](https://github.com/JeffersonLab/rcdb/tree/master/cpp) directory. 
@@ -18,7 +19,7 @@ scons
 
 The build scripts outputs binaries to the same directory to the ```lib``` and ```bin``` folders. 
 
-If $RCDB_HOME/environment.yoursh script was sourced, it adjusts LD_LIBRARY and PATH variables to the output. 
+If $RCDB_HOME/environment.\<your shell\> script was sourced, it adjusts LD_LIBRARY and PATH variables to the output. 
 
 C++ API requires C++11 in order to compile. This means that probably minimum GCC version to be used is 4.8. 
 
@@ -27,7 +28,8 @@ Build options:
 * ```with-mysql=false```/```true``` - build API without or with MySQL support. Without MySQL, RCDB would work with SQLite only. 
 * ```with-tests=false``` - don't compile unit tests. 
 
-##Getting values
+
+## Getting values
 
 The example shows how to get values from RCDB:
 
