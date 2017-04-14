@@ -19,7 +19,7 @@ Daily updated SQLite database is available here:
 https://halldweb.jlab.org/dist/rcdb.sqlite
 
 
-##Conditions
+## Conditions
 
 Run conditions is the way to store information related to a run (which is identified by run_number everywhere).
 From a simplistic point of view, run conditions are presented in RCDB as **name**-**value** pairs attached to a run number. For example, **event_count** = **1663** for run **100**.
