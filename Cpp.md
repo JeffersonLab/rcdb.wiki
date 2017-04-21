@@ -49,3 +49,16 @@ if(!cnd) {
 // Get value!
 event_count = cnd->ToInt();
 ```
+
+Here is the list of condition ToXXX functions and what values they are for:
+
+```
+        int ToInt();                           /// For int values
+        bool ToBool();                         /// For bool or int in DB
+        double ToDouble();                     /// For Double or int in DB
+        std::string ToString();                /// For Json, String or Blob
+        time_point<system_clock> ToTime();     /// For time value
+        rapidjson::Document ToJsonDocument();  /// For JSon document
+
+        rcdb::ValueTypes GetValueType();       /// Returns the type enum
+```
