@@ -17,10 +17,10 @@
 - [Logging](Logging)  
 - [Performance](Performance)  
 
-**C++ API**:  
-- [Overview](Cpp)  
+**[C++ API](Cpp)**:  
 - [Installation](Cpp#Installation)  
 - [Getting values](Cpp#Getting_values)  
+- [Examples](Cpp#Examples)  
 
 **Command line tools**:  
 - [rcnd](rcnd)  
