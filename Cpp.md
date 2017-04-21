@@ -68,8 +68,10 @@ rcdb::ValueTypes GetValueType();       /// Returns the type enum
 Examples are located in [$RCDB_HOME/cpp/examples](https://github.com/JeffersonLab/rcdb/tree/master/cpp/examples) folder. To build them use `with-examples=true` scons flag:
 
 ```bash
+cd $RCDB_HOME/cpp
 scons with-examples=true #...
 ```
+
 After examples are built they are located in `$RCDB_HOME/cpp/bin` directory named as `exmpl_<...>`
 
 <br>
