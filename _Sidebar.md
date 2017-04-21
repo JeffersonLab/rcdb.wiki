@@ -18,9 +18,9 @@
 - [Performance](Performance)  
 
 **[C++ API](Cpp)**:  
-- [Installation](Cpp#Installation)  
-- [Getting values](Cpp#Getting_values)  
-- [Examples](Cpp#Examples)  
+- [Installation](Cpp#installation)  
+- [Getting values](Cpp#getting-values)  
+- [Examples](Cpp#examples)  
 
 **Command line tools**:  
 - [rcnd](rcnd)  
