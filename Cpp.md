@@ -52,13 +52,40 @@ event_count = cnd->ToInt();
 
 Here is the list of condition ToXXX functions and what values they are for:
 
-```
-        int ToInt();                           /// For int values
-        bool ToBool();                         /// For bool or int in DB
-        double ToDouble();                     /// For Double or int in DB
-        std::string ToString();                /// For Json, String or Blob
-        time_point<system_clock> ToTime();     /// For time value
-        rapidjson::Document ToJsonDocument();  /// For JSon document
+```cpp
+int ToInt();                           /// For int values
+bool ToBool();                         /// For bool or int in DB
+double ToDouble();                     /// For Double or int in DB
+std::string ToString();                /// For Json, String or Blob
+time_point<system_clock> ToTime();     /// For time value
+rapidjson::Document ToJsonDocument();  /// For JSon document
 
-        rcdb::ValueTypes GetValueType();       /// Returns the type enum
+rcdb::ValueTypes GetValueType();       /// Returns the type enum
 ```
+
+## Examples
+
+Examples are located in [$RCDB_HOME/cpp/examples](https://github.com/JeffersonLab/rcdb/tree/master/cpp/examples) folder. To build them use `with-examples=true` scons flag:
+
+```bash
+scons with-examples=true #...
+```
+After examples are built they are located in `$RCDB_HOME/cpp/bin` directory named as `exmpl_<...>`
+
+<br>
+
+**List of examples:**
+
+* [simple.cpp](https://github.com/JeffersonLab/rcdb/blob/master/cpp/examples/simple.cpp) - Simple condition readout
+* [get_trigger_params.cpp](https://github.com/JeffersonLab/rcdb/blob/master/cpp/examples/get_trigger_params.cpp) - Versatile data readout example. It includes:  
+     * Reading conditions
+     * Working with JSON serialized objects
+     * Getting RCDB stored files contents
+     * Working with config file parser
+* [write_conditions.cpp](https://github.com/JeffersonLab/rcdb/blob/master/cpp/examples/write_conditions.cpp) - Writing conditions to RCDB from C++. It includes:  
+     * Using WriteConnection
+     * Adding condition values of different types
+
+
+
+
