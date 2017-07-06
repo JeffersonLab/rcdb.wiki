@@ -14,8 +14,9 @@ For now we consider to use MySQL and SQLite databases. The connection strings fo
 mysql://user_name:password@host:port/database
 sqlite:///path_to_file
 ```
-'''(!)''' Note that because SQLite doesn't have user_name and password, it starts with three slashes ///.
-And thus there are four slashes //// in absolute path to file.
+
+***(!)*** Note that because SQLite doesn't have user_name and password, it starts with three slashes ///.
+And thus there are 4 (four) slashes `////` in an absolute path to file.
 ```
 sqlite:////home/user/example.db
 ```
