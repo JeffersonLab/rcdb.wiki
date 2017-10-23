@@ -24,13 +24,13 @@ Connection con("mysql://rcdb@hallddb/rcdb");
 auto cnd = prov.GetCondition(10173, "event_count");
 
 // Check event_count has a value for the run
-if(!cnd) {
-   std::cout<< "event_count condition is not set for the run"<<std::endl;
+if(!cnd == null) {
+   System.err.println("event_count condition is not set for the run");
    return;
 }
 
 // Get value!
-event_count = cnd->ToInt();
+event_count = cnd.toInt();
 ```
 
 Here is the list of condition ToXXX functions and what values they are for:
