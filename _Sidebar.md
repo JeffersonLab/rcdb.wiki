@@ -26,7 +26,7 @@
 - [API doc](JavaApi)  
 - [Getting values](Java#getting-values)  
 - [Examples](Java#examples)
-- [Kotlin](Kotlin)
+- [Kotlin](Java#Kotlin)
 
 **Command line tools**:  
 - [rcnd](rcnd)  
