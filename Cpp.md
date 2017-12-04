@@ -8,21 +8,9 @@ C++ api is located in [$RCDB_HOME/cpp](https://github.com/JeffersonLab/rcdb/tree
 
 TL; DR; version:  
 
-RCDB is header only library, no build step needed. Just include RCDB headers. 
+**RCDB is header only library, no build needed. Just include headers and define** ```RCDB_MYSQL``` for MySQL,  ```RCDB_SQLITE``` for SQLite. Ensure libs and headers are included. 
 
-In order for your code to build ensure flags/configuration:
-
-* has stdc++ lib and at least c++11 support: 
-```-std=c++11 -lstdc++```
-
-* For MySQL ```RCDB_MYSQL``` is defined and mysql-connector includes and libs are there (use mysql_config):
-``` -DRCDB_MYSQL `mysql_config --libs --cflags --include` ```
-
-* For SQLite ```RCDB_SQLITE``` is defined and libsqlite3 is linked:
-``` -DRCDB_SQLITE -lsqlite3 ```
-
-
-The simplest example with SQLite support
+Compile and run the simplest example for SQLite
 
 ```bash 
 > gcc $RCDB_HOME/examples/simple.cpp -o simple -I$RCDB_HOME/cpp/include/ -std=c++11 -lstdc++ -lsqlite3 -DRCDB_SQLITE 
@@ -39,19 +27,44 @@ with MySQL support:
 
 ---
 
-The build scripts outputs binaries to the same directory to the ```lib``` and ```bin``` folders. 
+Long version:
 
-If $RCDB_HOME/environment.\<your shell\> script was sourced, it adjusts LD_LIBRARY and PATH variables to the output. 
+RCDB C++ API is a header only since 0.03. Which means there is no more librcdb and separate step for RCDB. 
+That also means that MySQL and SQLite libraries should be linked to the application which includes RCDB headers. 
 
-C++ API requires C++11 in order to compile. This means that probably minimum GCC version to be used is 4.8. 
+In order for your code to build ensure flags/configuration:
 
-Build options:
+* There is at lease C++11 support enabled and stdc++ library linked. This means that probably minimum GCC version to be used is 4.8:
+  
+    ```-std=c++11 -lstdc++```
 
-* ```with-mysql=false```/```true``` - build API without or with MySQL support. Without MySQL, RCDB would work with SQLite 
-only. 
-* ```with-tests=false``` - don't compile unit tests. 
+* For MySQL:
 
-## Dependencies
+     * Define ```RCDB_MYSQL``` 
+     * Add mysql-connector includes and libs. There is useful ```mysql_config``` script:
+
+     ``` -DRCDB_MYSQL `mysql_config --libs --cflags --include` ```
+
+* For SQLite:
+
+     * Define ```RCDB_SQLITE```:
+     * Link libsqlite3 
+
+     ``` -DRCDB_SQLITE -lsqlite3 ```
+
+
+### Build help:
+
+Defining RCDB_MYSQL or RCDB_SQLITE
+
+​* For code ```#define RCDB_MYSQL```
+* Compiler arguments ```-DRCDB_MYSQL```
+* Scons ```env.Append(CPPDEFINES=['RCDB_MYSQL', 'RCDB_SQLITE'])```
+* CMAKE ```add_definitions(-DRCDB_MYSQL)```
+* SMBS ```AddRcdb()``` in SConscript
+
+
+### Dependencies
 
 #### Ubuntu
 
@@ -59,6 +72,11 @@ only.
 * SQLite ```libsqlite3-dev```
 
 ```sudo apt-get install libmariadbclient-dev libsqlite3-dev -y```
+
+#### CentOS/Fedora
+
+... please add, somebody ...
+
 
 ## Getting values
 
