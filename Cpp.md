@@ -77,6 +77,8 @@ Defining RCDB_MYSQL or RCDB_SQLITE
 
 ... please add, somebody ...
 
+<br/>
+<br/>
 
 ## Getting values
 
