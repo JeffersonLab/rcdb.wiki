@@ -47,7 +47,7 @@ Build options:
 * MySQL ```libmysqlclient-dev``` or ```libmariadbclient-dev```
 * SQLite ```libsqlite3-dev```
 
-```sudo apt-get install libmariadbclient-dev libsqlite3-dev```
+```sudo apt-get install libmariadbclient-dev libsqlite3-dev -y```
 
 ## Getting values
 
