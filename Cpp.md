@@ -23,14 +23,14 @@ TL; DR; version:
 Compile and run the simplest example for SQLite
 
 ```bash 
-> gcc $RCDB_HOME/examples/simple.cpp -o simple -I$RCDB_HOME/cpp/include/ -std=c++11 -lstdc++ -lsqlite3 -DRCDB_SQLITE 
+> gcc $RCDB_HOME/cpp/examples/simple.cpp -o simple -I$RCDB_HOME/cpp/include/ -std=c++11 -lstdc++ -lsqlite3 -DRCDB_SQLITE 
 
 > ./simple sqlite:////path/to/db/rcdb.sqlite 10452
 ```
 
 with MySQL support:
 ```
-> gcc $RCDB_HOME/examples/simple.cpp -o simple -I$RCDB_HOME/cpp/include/-std=c++11 -lstdc++ -DRCDB_MYSQL `mysql_config --libs --cflags --include`
+> gcc $RCDB_HOME/cpp/examples/simple.cpp -o simple -I$RCDB_HOME/cpp/include/-std=c++11 -lstdc++ -DRCDB_MYSQL `mysql_config --libs --cflags --include`
 
 > ./simple mysql://rcdb@hallddb.jlab.org/rcdb 10452
 ```
