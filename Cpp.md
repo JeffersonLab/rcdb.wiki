@@ -1,14 +1,24 @@
+- [Installation](Cpp#installation)  
+- [Getting values](Cpp#getting-values)  
+- [Examples](Cpp#examples)
+
 ## RCDB C++ API overview
 
-C++ API allows one to read RCDB condition values for the run. It doesn't provide possibility of run selection queries at this point. Also it requires C++11 to compile. 
+C++ API is a header only library that allows to read RCDB condition values for the run. The library doesn't provide possibility of run selection queries at this point. Also it requires C++11 to compile. 
 
-C++ api is located in [$RCDB_HOME/cpp](https://github.com/JeffersonLab/rcdb/tree/master/cpp) directory. 
+C++ API code is located in [$RCDB_HOME/cpp](https://github.com/JeffersonLab/rcdb/tree/master/cpp) directory. 
+
+<br/>
+<br/>
 
 ## Installation
 
 TL; DR; version:  
 
-**RCDB is header only library, no build needed. Just include headers and define** ```RCDB_MYSQL``` for MySQL,  ```RCDB_SQLITE``` for SQLite. Ensure libs and headers are included. 
+**Just include headers and:**
+
+* define ```RCDB_MYSQL``` for MySQL,  ```RCDB_SQLITE``` for SQLite
+* Ensure libs and headers are included. 
 
 Compile and run the simplest example for SQLite
 
@@ -25,9 +35,8 @@ with MySQL support:
 > ./simple mysql://rcdb@hallddb.jlab.org/rcdb 10452
 ```
 
----
 
-Long version:
+---
 
 RCDB C++ API is a header only since 0.03. Which means there is no more librcdb and separate step for RCDB. 
 That also means that MySQL and SQLite libraries should be linked to the application which includes RCDB headers. 
@@ -53,11 +62,10 @@ In order for your code to build ensure flags/configuration:
      ``` -DRCDB_SQLITE -lsqlite3 ```
 
 
-### Build help:
+** Defining RCDB_MYSQL or RCDB_SQLITE **
 
-Defining RCDB_MYSQL or RCDB_SQLITE
 
-​* For code ```#define RCDB_MYSQL```
+​* Code ```#define RCDB_MYSQL```
 * Compiler arguments ```-DRCDB_MYSQL```
 * Scons ```env.Append(CPPDEFINES=['RCDB_MYSQL', 'RCDB_SQLITE'])```
 * CMAKE ```add_definitions(-DRCDB_MYSQL)```
