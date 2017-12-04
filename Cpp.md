@@ -8,25 +8,35 @@ C++ api is located in [$RCDB_HOME/cpp](https://github.com/JeffersonLab/rcdb/tree
 
 TL; DR; version:  
 
+RCDB is header only library, no build step needed. Just include RCDB headers. 
+
+In order for your code to build ensure flags/configuration:
+
+* has stdc++ lib and at least c++11 support: 
+```-std=c++11 -lstdc++```
+
+* For MySQL ```RCDB_MYSQL``` is defined and mysql-connector includes and libs are there (use mysql_config):
+``` -DRCDB_MYSQL `mysql_config --libs --cflags --include` ```
+
+* For SQLite ```RCDB_SQLITE``` is defined and libsqlite3 is linked:
+``` -DRCDB_SQLITE -lsqlite3 ```
 
 
-RCDB is header only library, no build step needed. Include headers and ensure that a build system:
+The simplest example with SQLite support
 
-* has at least c++11 support: ```-std=c++11 -lstdc++```
-* for MySQL:
+```bash 
+> gcc $RCDB_HOME/examples/simple.cpp -o simple -I$RCDB_HOME/cpp/include/ -std=c++11 -lstdc++ -lsqlite3 -DRCDB_SQLITE 
 
-
-* To compile run scons:
-
+> ./simple sqlite:////path/to/db/rcdb.sqlite 10452
 ```
-cd $RCDB_HOME/cpp
-scons
-```
-Compile simplest example with SQLite support
 
+with MySQL support:
 ```
-gcc $RCDB_HOME/examples/simple.cpp -I$RCDB_HOME/cpp/include/ -std=c++11 -lstdc++ -lsqlite3 -o simple -DRCDB_SQLITE 
+> gcc $RCDB_HOME/examples/simple.cpp -o simple -I$RCDB_HOME/cpp/include/-std=c++11 -lstdc++ -DRCDB_MYSQL `mysql_config --libs --cflags --include`
+
+> ./simple mysql://rcdb@hallddb.jlab.org/rcdb 10452
 ```
+
 ---
 
 The build scripts outputs binaries to the same directory to the ```lib``` and ```bin``` folders. 
@@ -37,7 +47,8 @@ C++ API requires C++11 in order to compile. This means that probably minimum GCC
 
 Build options:
 
-* ```with-mysql=false```/```true``` - build API without or with MySQL support. Without MySQL, RCDB would work with SQLite only. 
+* ```with-mysql=false```/```true``` - build API without or with MySQL support. Without MySQL, RCDB would work with SQLite 
+only. 
 * ```with-tests=false``` - don't compile unit tests. 
 
 ## Dependencies
