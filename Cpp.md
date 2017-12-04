@@ -2,19 +2,31 @@
 
 C++ API allows one to read RCDB condition values for the run. It doesn't provide possibility of run selection queries at this point. Also it requires C++11 to compile. 
 
+C++ api is located in [$RCDB_HOME/cpp](https://github.com/JeffersonLab/rcdb/tree/master/cpp) directory. 
 
 ## Installation
 
 TL; DR; version:  
-* C++ api is located in [$RCDB_HOME/cpp](https://github.com/JeffersonLab/rcdb/tree/master/cpp) directory. 
-* C++11 is required. 
+
+
+
+RCDB is header only library, no build step needed. Include headers and ensure that a build system:
+
+* has at least c++11 support: ```-std=c++11 -lstdc++```
+* for MySQL:
+
+
 * To compile run scons:
 
 ```
 cd $RCDB_HOME/cpp
 scons
 ```
+Compile simplest example with SQLite support
 
+```
+gcc $RCDB_HOME/examples/simple.cpp -I$RCDB_HOME/cpp/include/ -std=c++11 -lstdc++ -lsqlite3 -o simple -DRCDB_SQLITE 
+```
 ---
 
 The build scripts outputs binaries to the same directory to the ```lib``` and ```bin``` folders. 
@@ -28,6 +40,14 @@ Build options:
 * ```with-mysql=false```/```true``` - build API without or with MySQL support. Without MySQL, RCDB would work with SQLite only. 
 * ```with-tests=false``` - don't compile unit tests. 
 
+## Dependencies
+
+#### Ubuntu
+
+* MySQL ```libmysqlclient-dev``` or ```libmariadbclient-dev```
+* SQLite ```libsqlite3-dev```
+
+```sudo apt-get install libmariadbclient-dev libsqlite3-dev```
 
 ## Getting values
 
