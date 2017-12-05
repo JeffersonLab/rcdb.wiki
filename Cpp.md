@@ -35,6 +35,7 @@ with MySQL support:
 > ./simple mysql://rcdb@hallddb.jlab.org/rcdb 10452
 ```
 
+Combine both to have MySQL and SQLite working together
 
 ---
 
