@@ -7,7 +7,6 @@
 
 ## TL; DR;
 
-
 Fastest way to select values in 3 lines:
 
 ```python
@@ -35,6 +34,7 @@ table = db.select_values(['polarization_angle','beam_current'], "@is_production"
 
 The fastest designed way to get values from RCDB is by using ```select_values``` function. 
 The full example is here:
+[$RCDB_HOME/python/example_select_values.py](https://github.com/JeffersonLab/rcdb/blob/master/python/example_select_values.py)
 
 The simplest usage is to put condition names and a run range:
 
