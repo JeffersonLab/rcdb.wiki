@@ -129,12 +129,16 @@ More info about select runs && get values
 
 <br>
 
-## From shell
+## From shell  
+(Shell one liner)
 
-Shell one liner. Suppose one wants to select values in bash script but doesn't want to create a separate python script.
+Suppose one wants to select values in a bash script but doesn't want to create a separate python script.
 It is possible to call ```python -c "semicolon;separated;commands"```
-Combining everything in such oneliner:
+
+Combining everything in such one-liner:
 
 ```bash
 python -c "import rcdb.provider;t=rcdb.provider.RCDBProvider('mysql://rcdb@hallddb.jlab.org/rcdb').select_values(['polarization_angle','polarization_direction'], run_min=30000, run_max=31000);print('\n'.join([' '.join(map(str, r)) for r in t]))"
 ```
+
+Shouldn't be there an easier way? It was planned to have ```rcdb sel``` command doing it. But it hasn't been fully implemented yet. If you have a spare time (or student) to contribute, please, contact me (Dmitry)
