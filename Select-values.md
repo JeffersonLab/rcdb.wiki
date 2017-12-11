@@ -29,8 +29,58 @@ table = db.select_values(['polarization_angle','beam_current'], "@is_production"
 ...] 
 ```
 
+<br>
 
+## Select and filter
 
+The fastest designed way to get values from RCDB is by using ```select_values``` function. 
+The full example is here:
+
+The simplest usage is to put condition names and a run range:
+
+```python
+from rcdb.provider import RCDBProvider
+
+db = RCDBProvider("mysql://rcdb@hallddb.jlab.org/rcdb")
+
+table = db.select_values(['polarization_angle','polarization_direction'], run_min=30000, run_max=30050)
+
+# Print results
+print(" run_number, polarization_angle, polarization_direction")
+for row in table:
+    print row[0], row[1], row[2]
+```
+
+output:
+```
+30044 -1.0 UNKNOWN
+30045 45.0 PARA
+```
+
+It is possible to put selection query as a second argument [as in TL; DR; example](#tl-dr):
+
+```python 
+table = db.select_values(['polarization_angle','beam_current'], "@is_production", run_min=30000, run_max=30050)
+```
+
+Instead of using run range one can specify exact run numbers using ```runs``` argument
+```python 
+table = db.select_values(['event_count'], "@is_production", runs=[30300,30298,30286])
+```
+
+## All options
+
+```
+                                                                             # Default value | Descrition
+                                                                             #---------------+------------------------------------
+table = db. select_values(val_names=['event_count'],                         # []            | List of conditions names to select, empty by default
+                          search_str="@is_production and event_count>1000",  # ""            | Search pattern.
+                          run_min=30200,                                     # 0             | minimum run to search/select
+                          run_max=30301,                                     # sys.maxsize   | maximum run to search/select
+                          sort_desc=True,                                    # False         | if True result runs will by sorted descendant by run_number, ascendant if False
+                          insert_run_number=True,                            # True          | If True the first column of the result will be a run number
+                          runs=None)                                         # None          | a list of runs to search from. In this case run_min and run_max are not used
+```
 
 More info about select runs && get values
 
