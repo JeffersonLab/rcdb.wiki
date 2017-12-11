@@ -1,6 +1,5 @@
 - [TL;DR; aka Too long didn't read](#tl-dr)
-- [Select conditions](#select-conditions)
-- [Filtering](#using-queries)
+- [Select and filter](#select-and-filter)
 - [All options](#all-options)
 - [Result details](#result-details)
 - [Performance](#performance)
