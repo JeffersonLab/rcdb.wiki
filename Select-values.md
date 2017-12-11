@@ -1,9 +1,15 @@
-TL; DR;
-3 lines:
+## TL; DR;
+
+Fastest way to select values in 3 lines:
 
 ```python
+# import RCDB
 from rcdb.provider import RCDBProvider
+
+# connect to DB
 db = RCDBProvider("mysql://rcdb@hallddb.jlab.org/rcdb")
+
+# select values with query
 table = db.select_values(['polarization_angle','beam_current'], "@is_production", run_min=30000, run_max=30050)
 ```
 
