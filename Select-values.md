@@ -1,4 +1,13 @@
+- [TL;DR; aka Too long didn't read](#tl-dr)
+- [Select conditions](#select-conditions)
+- [Filtering](#using-queries)
+- [All options](#all-options)
+- [Result details](#result-details)
+- [Performance](#performance)
+- [From shell](#from-shell)
+
 ## TL; DR;
+
 
 Fastest way to select values in 3 lines:
 
