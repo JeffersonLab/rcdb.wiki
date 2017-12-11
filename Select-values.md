@@ -36,7 +36,7 @@ The fastest designed way to get values from RCDB is by using ```select_values```
 The full example is here:
 [$RCDB_HOME/python/example_select_values.py](https://github.com/JeffersonLab/rcdb/blob/master/python/example_select_values.py)
 
-The simplest usage is to put condition names and a run range:
+The simplest usage is to put condition names and a run range. By default, the result is a table with run_number as the first column and specified conditions as other columns. 
 
 ```python
 from rcdb.provider import RCDBProvider
@@ -75,10 +75,10 @@ table = db.select_values(['event_count'], "@is_production", runs=[30300,30298,30
 
 ## All options
 
-```
+```python
                                                                              # Default value | Descrition
                                                                              #---------------+------------------------------------
-table = db. select_values(val_names=['event_count'],                         # []            | List of conditions names to select, empty by default
+table = db.select_values(val_names=['event_count'],                          # []            | List of conditions names to select, empty by default
                           search_str="@is_production and event_count>1000",  # ""            | Search pattern.
                           run_min=30200,                                     # 0             | minimum run to search/select
                           run_max=30301,                                     # sys.maxsize   | maximum run to search/select
@@ -87,6 +87,49 @@ table = db. select_values(val_names=['event_count'],                         # [
                           runs=None)                                         # None          | a list of runs to search from. In this case run_min and run_max are not used
 ```
 
-More info about select runs && get values
+Remarks:
+1. ```val_names```. If ```val_names``` list is empty, run numbers will be selected (assuming that insert_run_number=True by default)
 
+2. ```search_str```. If ```search_str`` is empty, the function doesn't apply filters and just select values for all runs according to ['run_min' - 'run_max'] or 'runs' list
+
+
+<br>
+
+## Result details
+
+The result of ```select_values``` (called ```table``` in the examples) holds more information than just values. Here some useful fields:
+
+- table.selected_conditions - selected condition names (or call it column titles)
+- table.performance['total'] - function execution time
+
+```python
+table = db.select_values(['beam_current'], "@is_production", runs=[30300,30298,30286])
+print("We selected: " + ", ".join(table.selected_conditions))
+print("It took {:.2f} sec ".format(table.performance['total']))
+```
+
+result:
+
+```
+We selected: run, beam_current
+It took 0.14 sec 
+```
+
+<br>
+
+## Performance
+
+calling ```select_values``` is the fastest way to get such tables of values. Before RCDB had a chain of functions ```select_runs(...).get_values(...)``` to select values. This chain is still there but it is much slower. MUCH SLOWER. 
+
+More info about select runs && get values
 - [Select runs & get values](Select-runs-and-get-values) (python)  
+
+## From shell
+
+Shell one liner. Suppose one wants to select values in bash script but doesn't want to create a separate python script.
+It is possible to call ```python -c "semicolon;separated;commands"```
+Combining everything in such oneliner:
+
+```bash
+python -c "import rcdb.provider;t=rcdb.provider.RCDBProvider('mysql://rcdb@hallddb.jlab.org/rcdb').select_values(['polarization_angle','polarization_direction'], run_min=30000, run_max=31000);print('\n'.join([' '.join(map(str, r)) for r in t]))"
+```
