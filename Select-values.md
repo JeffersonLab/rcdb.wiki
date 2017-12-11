@@ -36,7 +36,7 @@ The fastest designed way to get values from RCDB is by using ```select_values```
 The full example is here:
 [$RCDB_HOME/python/example_select_values.py](https://github.com/JeffersonLab/rcdb/blob/master/python/example_select_values.py)
 
-The simplest usage is to put condition names and a run range. By default, the result is a table with run_number as the first column and specified conditions as other columns. 
+The simplest usage is to put condition names and a run range:
 
 ```python
 from rcdb.provider import RCDBProvider
@@ -56,6 +56,9 @@ output:
 30044 -1.0 UNKNOWN
 30045 45.0 PARA
 ```
+By default, the result is a table with runs numbers in the first column and requested conditions values in other columns. 
+
+<br>
 
 ### Filter
 It is possible to put [a selection query](Query-syntax) as a second argument [as in the above example](#tl-dr):
@@ -123,6 +126,8 @@ calling ```select_values``` is the fastest way to get such tables of values. Bef
 
 More info about select runs && get values
 - [Select runs & get values](Select-runs-and-get-values) (python)  
+
+<br>
 
 ## From shell
 
