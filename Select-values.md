@@ -57,19 +57,21 @@ output:
 30045 45.0 PARA
 ```
 
-### Filtering
+### Filter
 It is possible to put [a selection query](Query-syntax) as a second argument [as in the above example](#tl-dr):
 
 ```python 
 table = db.select_values(['polarization_angle'], "@is_production", run_min=30000, run_max=30050)
 ```
 
-#### Exact run numbers
+### Exact run numbers
 Instead of using run range one can specify exact run numbers using ```runs``` argument
 
 ```python 
 table = db.select_values(['event_count'], "@is_production", runs=[30300,30298,30286])
 ```
+
+<br>
 
 ## All options
 
