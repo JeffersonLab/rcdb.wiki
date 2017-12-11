@@ -57,14 +57,14 @@ output:
 30045 45.0 PARA
 ```
 
-### Query
-It is possible to put selection query as a second argument [as in TL; DR; example](#tl-dr):
+### Filtering
+It is possible to put [a selection query](Query-syntax) as a second argument [as in the above example](#tl-dr):
 
 ```python 
-table = db.select_values(['polarization_angle','beam_current'], "@is_production", run_min=30000, run_max=30050)
+table = db.select_values(['polarization_angle'], "@is_production", run_min=30000, run_max=30050)
 ```
 
-### Exact runs
+#### Exact run numbers
 Instead of using run range one can specify exact run numbers using ```runs``` argument
 
 ```python 
