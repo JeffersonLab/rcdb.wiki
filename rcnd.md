@@ -106,11 +106,11 @@ Where --type is:
 * blob - binary blob. Don't use it if possible
 
 
-Names policy (not strict at all):
+#### Naming policy (not strict at all):
 
-# Don't use spaces. Use '_' instead
-# Full words are better. So 'event_count' is better than evt_cnt
-# Max name is 255 character. But please, make them shorter
+* Don't use spaces. Use '_' instead
+* Full words are better. So 'event_count' is better than evt_cnt
+* Max name is 255 character. But please, make them shorter
 
 
 
