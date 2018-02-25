@@ -82,10 +82,10 @@ Add name to get value of the only condition:
 ```
 > rcnd 1000 event_count
 487
-```
+
 > rcnd 1000 components
 {"ROCBCAL2": "ROC", "ROCBCAL3": "ROC"}
-</pre>
+```
 
 
 
