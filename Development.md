@@ -29,4 +29,16 @@
 4. Run ```test_all_rcdb```
 
 
-P.S.
+# Database structure explained
+
+![RCDB sql schema](images/schema.svg)
+
+The database schema is pretty simple. One could divide tables in four conceptual groups:
+
+1. ```runs``` table. That is where a run numbers
+are stored.
+2. File storage. Each file has many to many relationship with run numbers.
+3. Conditions. Name-value pairs are stored there
+4. Meta. Logs and SQL DB schema version
+
+
