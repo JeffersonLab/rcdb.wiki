@@ -31,7 +31,7 @@
 
 # Database structure explained
 
-![RCDB sql schema](images/schema.svg)
+![RCDB sql schema](images/schema.png)
 
 The database schema is pretty simple. One could divide tables in four conceptual groups:
 
