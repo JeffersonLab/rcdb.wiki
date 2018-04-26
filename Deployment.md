@@ -1,4 +1,6 @@
-## 0. Clone RCDB repo 
+Deploying RCDB MySQL database on local machine. 
+
+### 0. Clone RCDB repo 
 
 Here is a very brief instruction for it (for bash shell):
 
@@ -25,7 +27,7 @@ Conditions:
 More information is in [Installation chapter](https://github.com/JeffersonLab/rcdb/wiki/Installation)
 
 
-## 1. Create MySQL database
+### 1. Create MySQL database
 
     ```bash
     mysql -u root -p
@@ -37,8 +39,48 @@ More information is in [Installation chapter](https://github.com/JeffersonLab/rc
     GRANT ALL PRIVILEGES ON rcdb.* TO 'rcdb'@'localhost';
      ```
 
-## 2. Create DB structure
+### 2. Create DB structure
 And fill in a minimal set of common conditions. 
 
+```bash 
+python $RCDB_HOME/python/create_empty_db.py -c mysql://rcdb@localhost/rcdb --i-am-sure --add-def-con
 ```
-$RCDB_HOME/python/
+
+The right answer should be:
+```
+creating database:
+database created
+default conditions filled
+```
+
+Now check rcdn 
+
+```
+export RCDB_CONNECTION=mysql://rcdb@localhost/rcdb
+rcnd
+```
+
+The output should be like:
+
+```
+Runs total: 0
+Condition types total: 13
+Conditions: 
+<list of conditions>
+```
+
+Lets create a first run (run 1) and fill event_count=12345 for run 1
+
+```bash
+rcnd --new-run 1
+rcnd --write 12345 --replace 1 event_count
+
+#lets check conditions for run 1
+rcnd 1
+```
+
+Output should be like:
+
+```
+event_count = 12345
+```
