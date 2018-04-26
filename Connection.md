@@ -28,6 +28,8 @@ More about connections could be found in
 
 In the example above class constructor is used to connect to database. But there are more connection functions:
 
+**python**
+
 ```python
 # Create provider without connecting
 db = RCDBProvider()
@@ -43,5 +45,15 @@ if db.is_connected:
 db.disconnect()
 ```
 
-**(!)** Note that connect function doesn't really connect to database. It just creates so called *engine* and *session* objects, using the connection string. Thus, *connect* function raises exceptions if the connection string has wrong format or there is no required libraries in the system. But if there is no physical connection to MySQL or there is no such SQLite file, ***the function doesn't raise eny errors***. The errors are raised on first data retrieval in such case.
+**C++**
+
+```c++
+// Connect has RAII approach 
+Connection con("mysql://rcdb@hallddb/rcdb");
+
+// Get event_count for run 10173
+auto cnd = prov.GetCondition(10173, "event_count");
+```
+
+**(!)** Note that connect function doesn't alwais really connect to database. Thus, *connect* function raises exceptions if the connection string has wrong format or there is no required libraries in the system. But if there is no physical connection to MySQL or there is no such SQLite file, ***the function doesn't raise eny errors***. The errors are raised on first data retrieval in such case.
 
