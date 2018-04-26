@@ -23,7 +23,7 @@ sqlite:////home/user/example.db
 
 
 More about connections could be found in
-[[http://docs.sqlalchemy.org/en/rel_0_9/core/engines.html#database-urls SQLAlchemy documentation]]
+[SQLAlchemy documentation](http://docs.sqlalchemy.org/en/rel_0_9/core/engines.html#database-urls SQLAlchemy documentation)
 
 
 In the example above class constructor is used to connect to database. But there are more connection functions:
