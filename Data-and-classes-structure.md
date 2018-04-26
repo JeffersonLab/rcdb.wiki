@@ -1,3 +1,15 @@
+## Database structure explained
+
+![RCDB sql schema](images/schema.png)
+
+The essential database schema is pretty simple. Tables could be split in four conceptual groups:
+
+1. ```runs``` table. That is where a run numbers
+are stored.
+2. File storage. Each file has many to many relationship with run numbers.
+3. Conditions. Name-value pairs are stored there
+4. Meta. Logs and SQL DB schema version
+
 Python API data model classes resembles this structure. Most common python classes that you work with:
 
 * **Run** - represents run
