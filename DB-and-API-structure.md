@@ -20,10 +20,10 @@ RUN -- NAME -- VALUE
 
 The essential RCDB feature is that while all runs may have a common set of name-value pairs (e.g. event_count, run_type), some runs may have special name-value pairs, that are not relevant for other runs. For example one may have trigger study with some trigger specific values that doesn't make sense for physics runs. The same could be imagined for for calibration runs. 
 
-Having this in mind, it is not optimal to create just one table with all possible conditions as columns. Instead, RCDB has  ```conditions``` table that stores actual values and ```condition_types``` table that holds information of condition names and their types. ```conditions``` table has several columns to store different types of values.
+With this feature in mind, it is not optimal to create just one table with all possible conditions as columns and all values as rows (huge rows). Instead, RCDB uses so called "hybrid approach to object-attribute-value model". The are two tables: ```conditions``` that stores actual values and ```condition_types``` that holds information of condition names and their real types. ```conditions``` table has several columns to store different types of values.
 
 
-| Storage field | Data type |
+| Storage column| Data type |
 |---------------|------------|
 |text_value     |strings, json, blobs, long texts |
 |int_value      |integers  |
@@ -31,15 +31,13 @@ Having this in mind, it is not optimal to create just one table with all possibl
 |bool_value     |booleans  |
 |time_value     |date time values|
 
-This actually is called "hybrid approach to object-attribute-value model"
-
 ***Why is it so?*** - because we would like to have queries like: *"give me runs where event_count > 100 000"*
 
-i.e., if we know that **event_count* is int, we would like database to operate it as int. At the same time we would like to store strings and more general data with blobs. 
+i.e., if we know that **event_count* is int, we would like database to treat it as int. At the same time we would like to store strings and more general data with blobs. 
 
-If value is int, float, bool or time, it is stored in appropriate field, which allows to use its type when querying and search over them, at the same time, storing more complex objects as JSON or blobs... to figure out them lately
+If value is int, float, bool or time, it is stored in appropriate field, which allows to use its type when querying and searching over them. At the same time, more complex objects as JSON or blobs can be stored... to figure out them lately
 
-This approach adds a complexity for its flexibility. But those complexities are minimized by APIs, which automate type checks. So finally users work with APIs as it is just run-name-values leaving the complexities under the hood. 
+This approach adds some complexity for its flexibility. But those complexities are minimized by APIs, which automate type checks. So finally users work with just run-name-values, leaving the complexities under the hood of APIs. 
 
 Lets look at python API as an example
 
