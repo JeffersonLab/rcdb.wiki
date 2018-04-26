@@ -12,7 +12,7 @@ export RCDB_CONNECTION=mysql://rcdb@hallddb.jlab.org/rcdb
 rcnd
 ```
 
-rcnd will answer something like:
+rcnd should answer something like:
 
 ```
 Runs total: 10462
