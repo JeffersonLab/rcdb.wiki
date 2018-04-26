@@ -40,19 +40,5 @@ More information is in [Installation chapter](https://github.com/JeffersonLab/rc
 ## 2. Create DB structure
 And fill in a minimal set of common conditions. 
 
-
-2. Set RCDB_CONNECTION environment variable
-
-    ```bash
-    export RCDB_MYSQL_TEST_CONNECTION="mysql://test_rcdb@localhost/test_rcdb"
-
-    ```
-
-3. run create_test_database.py
-
-    ```bash
-    python $RCDB_HOME/python/tests/create_test_database.py $RCDB_MYSQL_TEST_CONNECTION
-    ```
-
-
-4. Run ```test_all_rcdb```
+```
+$RCDB_HOME/python/
