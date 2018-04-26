@@ -29,15 +29,15 @@ More information is in [Installation chapter](https://github.com/JeffersonLab/rc
 
 ### 1. Create MySQL database
 
-    ```bash
-    mysql -u root -p
-    ```
+```bash
+mysql -u root -p
+```
 
-    ```mysql
-    CREATE SCHEMA rcdb;
-    CREATE USER 'rcdb'@'localhost';
-    GRANT ALL PRIVILEGES ON rcdb.* TO 'rcdb'@'localhost';
-     ```
+```mysql
+CREATE SCHEMA rcdb;
+CREATE USER 'rcdb'@'localhost';
+GRANT ALL PRIVILEGES ON rcdb.* TO 'rcdb'@'localhost';
+```
 
 ### 2. Create DB structure
 And fill in a minimal set of common conditions. 
