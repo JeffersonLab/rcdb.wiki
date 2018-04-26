@@ -55,5 +55,5 @@ Connection con("mysql://rcdb@hallddb/rcdb");
 auto cnd = prov.GetCondition(10173, "event_count");
 ```
 
-**(!)** Note that connect function doesn't alwais really connect to database. Thus, *connect* function raises exceptions if the connection string has wrong format or there is no required libraries in the system. But if there is no physical connection to MySQL or there is no such SQLite file, ***the function doesn't raise eny errors***. The errors are raised on first data retrieval in such case.
+**(!)** In some cases the ```connect``` function doesn't really connect to database (for lazy initialization features). Thus, *connect* function raises exceptions if the connection string has wrong format or there is no required libraries in the system. But if there is no physical connection to MySQL or there is no such SQLite file, ***the function doesn't guarantees to raise errors***. The errors are raised on first data retrieval in such case. (The function is more or less the same for all APIs)
 
