@@ -7,7 +7,7 @@
 - [Add data](Python-basics) (python)  
 - [CLI Basics](rcnd)  
 
-**Python API**:  
+**RCDB Explained**:  
 - [Connection](Connection)  
 - [Python class structure](Python-class-structure)  
 - [Creating condition types](Creating-condition-types)  
