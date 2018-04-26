@@ -92,7 +92,7 @@ More about rcnd command and command line tools one could find in
 ### 4. Test run the web site
 
 ```bash
-python $RCDB_HOME/run_www.py
+python $RCDB_HOME/start_www.py
 ```
 
 The output should be like:
