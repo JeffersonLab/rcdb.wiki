@@ -2,13 +2,45 @@
 
 ![RCDB sql schema](images/schema.png)
 
-The essential database schema is pretty simple. Tables could be split in four conceptual groups:
+The essential database schema is pretty simple and could be split in four groups of tables:
 
-1. ```runs``` table. That is where a run numbers
-are stored.
+1. Runs. That is where a run numbers and run periods are stored.
 2. File storage. Each file has many to many relationship with run numbers.
 3. Conditions. Name-value pairs are stored there
 4. Meta. Logs and SQL DB schema version
+
+While all other parts are pretty simple and self descriptive, Conditions storage requires
+additional explanation. 
+
+```Conditions``` are name-value pairs attached to runs. So it is like:
+
+```
+RUN -- NAME -- VALUE
+```
+
+In terms of relational databases, the essential RCDB feature is that while all runs may have a common
+set of name-value pairs (e.g. event_count, run_type), some runs may have special name-value pairs, 
+that are not relevant for other runs. For example one may have trigger study with some trigger
+specific values that doesn't make sense for physics runs. The same could be imagined for for calibration runs. 
+
+So it is to create just one table with all possible conditions as columns. Instead of it we have ```conditions```
+table that stores actual values and ```condition_types``` table that holds information of condition names and their
+types. 
+
+
+
+
+
+***Why is it so?*** - because we would like to have queries like: *"give me runs where event_count > 100 000"*
+
+i.e., if we know that **event_count* is int, we would like database to operate it as int.
+
+At the same time we would like to store strings and more general data with blobs. To have it, RCDB uses so called "hybrid approach to object-attribute-value model". If value is int, float, bool or time, it is stored in appropriate field, which allows to use its type when querying. Finally it is possible search over ints, floats and time and, at the same time, to store more complex objects as JSON or blobs... to figure out them lately
+
+
+<br> 
+
+## Python
 
 Python API data model classes resembles this structure. Most common python classes that you work with:
 
@@ -77,10 +109,3 @@ As you may noticed from comments above, in reality data is stored in one of the 
 
 When you call **Condition.value** property, Condition class checks for **type.value_type** and returns
 an appropriate **xxx_value**.
-
-
-***Why is it so?*** - because we would like to have queries like: *"give me runs where event_count > 100 000"*
-
-i.e., if we know that **event_count* is int, we would like database to operate it as int.
-
-At the same time we would like to store strings and more general data with blobs. To have it, RCDB uses so called "hybrid approach to object-attribute-value model". If value is int, float, bool or time, it is stored in appropriate field, which allows to use its type when querying. Finally it is possible search over ints, floats and time and, at the same time, to store more complex objects as JSON or blobs... to figure out them lately
