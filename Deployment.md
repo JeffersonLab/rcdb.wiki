@@ -95,3 +95,12 @@ More about rcnd command and command line tools one could find in
 python $RCDB_HOME/run_www.py
 ```
 
+The output should be like:
+
+```
+* Running on http://127.0.0.1:5000/ (Press CTRL+C to quit)
+* Restarting with reloader
+```
+
+Now follow to http://127.0.0.1:5000/ in the browser to see the site. 
+
