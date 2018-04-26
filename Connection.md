@@ -19,7 +19,16 @@ And thus there are 4 (four) slashes `////` in an absolute path to file.
 sqlite:////home/user/example.db
 ```
 
+
+** HallD as example **
+
+```
+mysql://rcdb@hallddb.jlab.org/rcdb
+```
+
 More about connection strings could be found in [SQLAlchemy documentation](http://docs.sqlalchemy.org/en/rel_0_9/core/engines.html#database-urls%20SQLAlchemy%20documentation)
+
+## CLI
 
 For CLI tools the standard is to have ```-c``` or ```--connection``` flag and/or 
 ```RCDB_CONNECTION``` environment variable
@@ -57,9 +66,13 @@ if db.is_connected:
 db.disconnect()
 ```
 
-## C++
+## C++ and Java
 
-C++ has similar class structure
+C++ and Java have similar class structure. The examples are:
+
+[Java simple example](https://github.com/JeffersonLab/rcdb/blob/master/java/src/javaExamples/SimpleExample.java)
+
+[C++ simple example](https://github.com/JeffersonLab/rcdb/blob/master/cpp/examples/simple.cpp)
 
 ```c++
 // Connect has RAII approach 
