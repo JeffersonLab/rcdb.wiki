@@ -1,14 +1,12 @@
-```python
-db = RCDBProvider("sqlite:///example.db")
+
+In order to connect to data source, RCDB uses so called `connection strings`. The connection strings have the same 
+form for all API-s and the CLI tools. The general form is:
+
+```
+dialect://username:password@host:port/database
 ```
 
-RCDBProvider is an object that holds database session and provides connect/disconnect functions. It uses connection strings to pass database parameters to the class. It also also carry functions to manage run condition and other RCDB data.
-
-
-The functions usually return database model objects (described right in the next section).
-Additional manipulations over this objects could be done with SQLAlchemy (described later).
-
-For now we consider to use MySQL and SQLite databases. The connection strings for them are:
+For MySQL and SQLite databases the connection strings are:
 
 ```
 mysql://user_name:password@host:port/database
@@ -21,13 +19,28 @@ And thus there are 4 (four) slashes `////` in an absolute path to file.
 sqlite:////home/user/example.db
 ```
 
+More about connection strings could be found in [SQLAlchemy documentation](http://docs.sqlalchemy.org/en/rel_0_9/core/engines.html#database-urls%20SQLAlchemy%20documentation)
 
-More about connections could be found in [SQLAlchemy documentation](http://docs.sqlalchemy.org/en/rel_0_9/core/engines.html#database-urls%20SQLAlchemy%20documentation)
+For CLI tools the standard is to have ```-c``` or ```--connection``` flag and/or 
+```RCDB_CONNECTION``` environment variable
 
+```bash
+export CCDB_CONNECTION=mysql://user_name:password@host:port/database
+rcnd
+```
+
+## Python
+
+```python
+db = RCDBProvider("sqlite:///example.db")
+```
+
+RCDBProvider is an object that holds database session and provides connect/disconnect functions. It uses connection strings to pass database parameters to the class. It also also carry functions to manage run condition and other RCDB data.
+
+The functions usually return database model objects (described right in the next section).
+Additional manipulations over this objects could be done with SQLAlchemy (described later).
 
 In the example above class constructor is used to connect to database. But there are more connection functions:
-
-**python**
 
 ```python
 # Create provider without connecting
@@ -44,7 +57,9 @@ if db.is_connected:
 db.disconnect()
 ```
 
-**C++**
+## C++
+
+C++ has similar class structure
 
 ```c++
 // Connect has RAII approach 
@@ -53,6 +68,8 @@ Connection con("mysql://rcdb@hallddb/rcdb");
 // Get event_count for run 10173
 auto cnd = prov.GetCondition(10173, "event_count");
 ```
+
+## All API:
 
 **(!)** In some cases the ```connect``` function doesn't really connect to database (for lazy initialization features). Thus, *connect* function raises exceptions if the connection string has wrong format or there is no required libraries in the system. But if there is no physical connection to MySQL or there is no such SQLite file, ***the function doesn't guarantees to raise errors***. The errors are raised on first data retrieval in such case. (The function is more or less the same for all APIs)
 
