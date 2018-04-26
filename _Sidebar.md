@@ -9,7 +9,7 @@
 
 **RCDB Explained**:  
 - [Connection](Connection)  
-- [Python class structure](Python-class-structure)  
+- [DB and API structure](DB-and-API-structure)  
 - [Creating condition types](Creating-condition-types)  
 - [Adding condition values](Adding-condition-values)  
 - [Saving files](Saving-configuration-files)  
