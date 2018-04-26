@@ -86,3 +86,12 @@ Output should be like:
 ```
 event_count = 12345
 ```
+More about rcnd command and command line tools one could find in 
+[CLI basics chapter](https://github.com/JeffersonLab/rcdb/wiki/rcnd).
+
+### 4. Test run the web site
+
+```bash
+python $RCDB_HOME/run_www.py
+```
+
