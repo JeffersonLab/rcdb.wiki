@@ -20,13 +20,15 @@ sqlite:////home/user/example.db
 ```
 
 
-** HallD as example **
+**HallD MySQL connection string** (as example)
 
 ```
 mysql://rcdb@hallddb.jlab.org/rcdb
 ```
 
 More about connection strings could be found in [SQLAlchemy documentation](http://docs.sqlalchemy.org/en/rel_0_9/core/engines.html#database-urls%20SQLAlchemy%20documentation)
+
+<br>
 
 ## CLI
 
