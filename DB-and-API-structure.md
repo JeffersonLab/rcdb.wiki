@@ -20,9 +20,7 @@ RUN -- NAME -- VALUE
 
 The essential RCDB feature is that while all runs may have a common set of name-value pairs (e.g. event_count, run_type), some runs may have special name-value pairs, that are not relevant for other runs. For example one may have trigger study with some trigger specific values that doesn't make sense for physics runs. The same could be imagined for for calibration runs. 
 
-Thus, in terms of relational databases, it is not optimal to create just one table with all possible conditions as columns. Instead of it we have ```conditions``` table that stores actual values and ```condition_types``` table that holds information of condition names and their types. 
-
-More to it conditions table has several columns to store different types of values.
+Having this in mind, it is not optimal to create just one table with all possible conditions as columns. Instead, RCDB has  ```conditions``` table that stores actual values and ```condition_types``` table that holds information of condition names and their types. ```conditions``` table has several columns to store different types of values.
 
 
 | Storage field | Data type |
@@ -33,14 +31,15 @@ More to it conditions table has several columns to store different types of valu
 |bool_value     |booleans  |
 |time_value     |date time values|
 
+This actually is called "hybrid approach to object-attribute-value model"
 
 ***Why is it so?*** - because we would like to have queries like: *"give me runs where event_count > 100 000"*
 
-i.e., if we know that **event_count* is int, we would like database to operate it as int.
+i.e., if we know that **event_count* is int, we would like database to operate it as int. At the same time we would like to store strings and more general data with blobs. 
 
-At the same time we would like to store strings and more general data with blobs. To have it, RCDB uses so called "hybrid approach to object-attribute-value model". If value is int, float, bool or time, it is stored in appropriate field, which allows to use its type when querying. Finally it is possible search over ints, floats and time and, at the same time, to store more complex objects as JSON or blobs... to figure out them lately
+If value is int, float, bool or time, it is stored in appropriate field, which allows to use its type when querying and search over them, at the same time, storing more complex objects as JSON or blobs... to figure out them lately
 
-It adds a complexity for the flexibility. But those complexities are minimized by APIs, which automate type checks
+This approach adds a complexity for its flexibility. But those complexities are minimized by APIs, which automate type checks. So finally users work with APIs as it is just run-name-values leaving the complexities under the hood. 
 
 Lets look at python API as an example
 
