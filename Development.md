@@ -8,7 +8,7 @@
 
     ```mysql
     CREATE SCHEMA test_rcdb;
-    CREATE USER test_rcdb;
+    CREATE USER 'test_rcdb'@'localhost' IDENTIFIED BY 'test_rcdb';
     GRANT ALL PRIVILEGES ON test_rcdb.* TO 'test_rcdb'@'localhost';
      ```
 
