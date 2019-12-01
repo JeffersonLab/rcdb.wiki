@@ -1,13 +1,12 @@
+## SQLAlchemy
 
-
-== SQLAlchemy ==
 SQLAlchemy makes link between python classes and related database tables. It loads data from DB to classes and when
 objects are changed, can commit changes back to DB. Also SQLAlchemy glues the classes and makes it possible to
 navigate between objects.
 
 Lets see a code example:
 
-<syntaxhighlight lang="python">
+```python
 # open database
 db = rcdb.RCDBProvider("sqlite:///example.db")
 
@@ -21,15 +20,15 @@ run.conditions
 
 names = [condition.name for condition in run.conditions]
 values = [condition.values for condition in run.conditions]
-</syntaxhighlight>
+```
 
-SQLAlchemy makes queries to database if needed. So when you do <code>run = self.db.get_run(1)</code>, ''Run.conditions''
+SQLAlchemy makes queries to database if needed. So when you do `run = self.db.get_run(1)`, `Run.conditions`
 collection is not yet loaded from DB. It actually isn't loaded even when we do like x=run.conditions. But first time
 when a real value is needed, database is queried for all conditions for that run.
 
 
 
-== Editing or deleting objects ==
+### Editing or deleting objects
 
 Even if overriding of existing values are possible for RCDB, deleting data or editing existing condition types
 considered to be avoided. But sometimes it is needed. Especially at the development/debugging phase.
@@ -38,11 +37,11 @@ considered to be avoided. But sometimes it is needed. Especially at the developm
 To edit or delete things SQLAlchemy '''session''' object can be used.
 
 
-=== Editing ===
+#### Editing
 
-'''Edit condition type'''
+**Edit condition type**
 
-<syntaxhighlight lang="python">
+```python
 # get condition type
 condition_type = db.get_condition_type("my_var")
 
@@ -51,12 +50,11 @@ condition_type.value_type = ConditionType.JSON_FIELD
 
 # Calling session commit will save changes to database
 db.session.commit()
-</syntaxhighlight>
+```
 
+**Rename condition**
 
-'''Rename condition'''
-
-<syntaxhighlight lang="python">
+```python
 # get condition type
 condition_type = db.get_condition_type("my_var")
 
@@ -65,16 +63,16 @@ condition_type.name = "new_var"
 
 # Calling session commit will save changes to database
 db.session.commit()
-</syntaxhighlight>
+```
 
 The magic is that all data for all runs are now accessible by '''new_var'''
 
 
-=== Deleting ===
+### Deleting
 
 Deleting objects is done with session.delete function:
 
-<syntaxhighlight lang="python">
+```python
 # Edit condition type
 condition_type = db.get_condition_type("my_var")
 
@@ -83,36 +81,38 @@ db.session.delete(condition_type)
 
 # Calling session commit will save changes to database
 db.session.commit()
-</syntaxhighlight>
+```
 
 More about session and SQLAlchemy objects manipulation with it can be found in
-[[http://docs.sqlalchemy.org/en/rel_0_9/orm/session_basics.html#basics-of-using-a-session SQLAlchemy documentation]]
+[sql alchemy docs](http://docs.sqlalchemy.org/en/rel_0_9/orm/session_basics.html#basics-of-using-a-session SQLAlchemy documentation)
 
 
 
 
 
-== Database querying ==
+## Database querying
 
 
-=== Working with runs ===
+### Working with runs
+
 If you ever want to get Run object by run_number here is how:
 
-<syntaxhighlight lang="python">
+```python
 run = db.get_run(run_number)
 print run.number
 print run.start_time
 print run.end_time
 print run.conditions... # but it is written further
-</syntaxhighlight>
+```
 
 How to query runs is shown far below
 
 
-=== Get runs by number (or intruduction to SQLAlchemy queries) ===
+### Get runs by number (or intruduction to SQLAlchemy queries)
 
 Lets select all runs with run_number < 100 using SQLAlchemy
-<syntaxhighlight lang="python">
+
+```python
 # open database
 db = rcdb.RCDBProvider("sqlite:///example.db")
 
@@ -127,7 +127,8 @@ print query.first()
 
 # get all run that matches the creteria
 print query.all()
-</syntaxhighlight>
+```
+
 What happened?
 
 '''db.session''' - gets SQLAlchemy ''session'' object
