@@ -1,10 +1,20 @@
-#### 1. Get rcdb
+#### 0. Get rcdb
 
 Clone this repository:
 
 ```
 git clone https://github.com/JeffersonLab/rcdb.git
 ```
+
+<br>  
+
+#### 1. Install python requirements
+
+```
+cd rcdb
+pip install -r requirements.txt
+```
+
 
 <br>  
 
