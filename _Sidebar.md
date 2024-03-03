@@ -10,6 +10,7 @@
 **RCDB Explained**:  
 - [Connection](Connection)  
 - [DB and APIs structure](DB-and-API-structure)  
+- [SQL examples](DB-and-API-structure#sql-queries)  
 - [Creating condition types](Creating-condition-types)  
 - [Adding condition values](Adding-condition-values)  
 - [Saving files](Saving-configuration-files)  
