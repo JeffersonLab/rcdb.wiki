@@ -115,7 +115,9 @@ As you may noticed from comments above, in reality data is stored in one of the 
 When you call **Condition.value** property, Condition class checks for **type.value_type** and returns
 an appropriate **xxx_value**.
 
-## SQL example
+## SQL queries
+
+One can directly use extending use of RCDB for other languages than supporting and also getting the maximum performance of retrieving the data. 
 
 Examples of raw SQL queries [are located in sql/examples folder](https://github.com/JeffersonLab/rcdb/tree/dev0.9/sql/examples)
 
