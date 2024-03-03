@@ -205,3 +205,35 @@ and columns are condition values.
       event_count_table.int_value > 1000000
 ;
 ```
+
+
+### Get files for a run
+
+To retrieve information about files associated with a particular run, we'll rely on the relationships established in your database schema. `files` are related to `runs` through the `files_have_runs` table, which acts as a junction table between files and runs.
+
+The next query gets all files associated with the run (HallD RCDB DB and Run 51269 is used as an example)
+
+```sql
+SELECT f.id, f.path, f.sha256, f.content, f.description, f.importance
+FROM files f
+         INNER JOIN files_have_runs fr ON f.id = fr.files_id
+WHERE fr.run_number = 51269;
+```
+
+> Here we assume that files in RCDB are small config files and fetch f.content right away. If huge files are stored, it might be beneficial to fetch them separately. 
+
+### Get runs which use a file
+
+The opposite task is to select all runs that use a particular configuration file identified by system path and sha256. 
+
+```sql
+/*
+    Select all runs that use a particular file identified by path and sha256
+ */
+SELECT DISTINCT r.number AS run_number, r.started, r.finished
+FROM runs r
+         INNER JOIN files_have_runs fr ON r.number = fr.run_number
+         INNER JOIN files f ON fr.files_id = f.id
+WHERE f.path = '/gluondaqfs/hdops/CDAQ/daq_dev_v0.31/daq/config/hd_all/FCAL_BCAL_PS_m9.conf'
+  AND f.sha256 = 'So3FTmV4Md8+Ang5Z3E8fOdFmQ3FyDbSMyObWOeyKYw=';
+```
