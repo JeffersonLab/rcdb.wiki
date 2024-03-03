@@ -114,3 +114,92 @@ As you may noticed from comments above, in reality data is stored in one of the 
 
 When you call **Condition.value** property, Condition class checks for **type.value_type** and returns
 an appropriate **xxx_value**.
+
+## SQL example
+
+Examples of raw SQL queries [are located in sql/examples folder](https://github.com/JeffersonLab/rcdb/tree/dev0.9/sql/examples)
+
+### Select available conditions
+
+Information about conditions available is stored in `condition_types` table. So getting information about all conditions is straight forward:
+
+```sql
+select * from condition_types;
+```
+
+### Select conditions for a run
+
+`condition_types` describing conditions parameters, such as name and type. `conditions` which are created for each value of each run are connected both with `condition_types` and `runs`. The only caveat selecting them is that `conditions` may hold values in one of the data fields such as `int_value`, `float_value` etc. 
+
+To create a query that automatically selects the right value field for a specific condition type and run number, we use conditional logic in our SQL query. This process requires linking the conditions table with the condition_types table, filtering by the condition type name and run number. Then, we use a CASE statement to pick the correct value field, like text_value, int_value, etc., based on the condition type's data type.
+
+HallD RCDB db is used for this example:
+
+```sql
+SELECT
+    c.id AS condition_id,
+    ct.name AS condition_type_name,
+    c.run_number,
+    CASE
+        WHEN ct.value_type = 'float' THEN CAST(c.float_value AS CHAR)
+        WHEN ct.value_type = 'int' THEN CAST(c.int_value AS CHAR)
+        WHEN ct.value_type = 'string' THEN c.text_value
+        WHEN ct.value_type = 'bool' THEN CAST(c.bool_value AS CHAR)
+        WHEN ct.value_type = 'json' THEN c.text_value -- Assuming JSON is stored as text
+        WHEN ct.value_type = 'time' THEN CAST(c.time_value AS CHAR)
+        ELSE 'Value Type Not Supported'
+        END AS condition_value
+FROM
+    conditions c
+        JOIN
+    condition_types ct ON c.condition_type_id = ct.id
+WHERE
+    ct.name = 'beam_current' -- <== Replace with your condition type name
+  AND c.run_number = 51269;  -- <== Replace with your specific run number
+```
+
+Apparently if one removes `ct.name = 'beam_current' AND` from the above query - all conditions for run 51269 will be selected. 
+
+### Search over runs, select runs and conditions
+
+The fact that `conditions` store values in typed fields such as `int_value`, `float_value` etc. gives the opportunity to search of conditions and selecting runs right in SQL using DB engine and probably having the maximum performance. 
+
+The next query selects the specified conditions over a range of runs.
+Returns a convenient table where rows correspond to each selected run
+and columns are condition values.
+
+1. note that types of values of conditions are specified manually:
+    `event_count_table.int_value event_count`
+    So one has to change it according to condition types
+
+2. Search over specified criteria is used here:
+   `event_count_table.int_value > 1000000`
+   you can omit it to get all runs and specified conditions
+
+3. If run didn't have a condition attached, the value will be null
+
+```sql
+  SELECT
+    runs.number                          run,
+    event_rate_table.float_value         event_rate,
+    event_count_table.int_value          event_count,
+    run_type_table.text_value            run_type,
+    run_config_table.text_value          run_config,
+    polarization_angle_table.float_value polarization_angle
+  FROM runs
+    LEFT JOIN conditions event_rate_table
+      ON event_rate_table.run_number = runs.number AND event_rate_table.condition_type_id = 1
+    LEFT JOIN conditions event_count_table
+      ON event_count_table.run_number = runs.number AND event_count_table.condition_type_id = 2
+    LEFT JOIN conditions run_type_table
+      ON run_type_table.run_number = runs.number AND run_type_table.condition_type_id = 3
+    LEFT JOIN conditions run_config_table
+      ON run_config_table.run_number = runs.number AND run_config_table.condition_type_id = 4
+    LEFT JOIN conditions polarization_angle_table
+      ON polarization_angle_table.run_number = runs.number AND polarization_angle_table.condition_type_id = 56
+  WHERE
+      runs.number > 10000
+    AND
+      event_count_table.int_value > 1000000
+;
+```
