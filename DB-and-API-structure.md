@@ -117,7 +117,7 @@ an appropriate **xxx_value**.
 
 ## SQL queries
 
-One can directly use extending use of RCDB for other languages than supporting and also getting the maximum performance of retrieving the data. 
+One can directly use SQL queries to retrieve conditions data, extending use of RCDB for other languages than supporting and also getting the maximum performance of retrieving the data. 
 
 Examples of raw SQL queries [are located in sql/examples folder](https://github.com/JeffersonLab/rcdb/tree/dev0.9/sql/examples)
 
