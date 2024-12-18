@@ -128,7 +128,7 @@ https://github.com/JeffersonLab/rcdb/issues/111
 
 For the most of the use cases the new [select_values](https://github.com/JeffersonLab/rcdb/wiki/Select-values) function is faster and better than `select_runs`. 
 
-- **faster**, while using python `if` statement syntax for search queries, `select_runs` relies on SQL search as much as possible and do only the 
+- **faster**, while using python `if` statement syntax for search queries, `select_values` relies on SQL search as much as possible and do only the 
   final selection steps in python. Moreover, it pulls only required values, not the whole run information. 
 - **beter output**, `select_values` selects the resulting table of run-numbers and values for specified runs. The table of runs and values is what is needed in 99% of cases.  `select_runs` returns a list of `Run` SQLAlchemy objects. Manipulating over `Run`-s objects usually leads to more queries automatically (implicitly) made to DB. 
 - **better introspection**, results of `select_values` also has performance metrics and some other goodies. Not that it is needed for regular users, but
