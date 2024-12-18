@@ -122,9 +122,7 @@ It took 0.14 sec
 
 ## Performance
 
-calling ```select_values``` is the fastest way to get such tables of values. Before RCDB had a chain of functions ```select_runs(...).get_values(...)``` to select values. This chain is still there but it is much slower. MUCH SLOWER (~10 times). 
-
-https://github.com/JeffersonLab/rcdb/issues/111
+```select_values``` is the fastest way to search over runs and get tables of values. Before that, RCDB had an API with a chain of functions ```select_runs(...).get_values(...)``` for this, which is still there but is much slower. MUCH SLOWER (~10 times). [More details on select_values vs select_runs comparison](https://github.com/JeffersonLab/rcdb/issues/111)
 
 For the most of the use cases the new [select_values](https://github.com/JeffersonLab/rcdb/wiki/Select-values) function is faster and better than `select_runs`. 
 
