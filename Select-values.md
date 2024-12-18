@@ -132,8 +132,7 @@ For the most of the use cases the new [select_values](https://github.com/Jeffers
 - **better introspection**, results of `select_values` also has performance metrics and some other goodies. Not that it is needed for regular users, but
   can help to figure out why something is slow. 
 
-More info about select runs && get values
-- [Select runs & get values](Select-runs-and-get-values) (python)  
+More info about old select runs && get values API: [Select runs & get values DEPRECATED](Select-runs-and-get-values) (python)  
 
 <br>
 
