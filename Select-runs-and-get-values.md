@@ -1,3 +1,7 @@
+# [DEPRECATED]
+
+Better use [select_values](https://github.com/JeffersonLab/rcdb/wiki/Select-values). See below why
+
 **Contents:**  
 - [Selecting runs and getting values](#selecting-runs-and-getting-values)
    + [Get values](#get-values)
@@ -10,6 +14,20 @@
 - [Performance](#performance)
 
 -------
+
+## [DEPRECATED] Kind of... 
+
+
+
+For the most of the use cases the new [select_values](https://github.com/JeffersonLab/rcdb/wiki/Select-values) function is faster and better than `select_runs`. 
+
+- **faster**, while using python `if` statement syntaxis for search queries, `select_runs` relies on SQL search query as much as possible and do only the 
+  final selection steps in python. Moreover, it selects only required values, increasing the performance. 
+- **beter output**, `select_values` selects the resulting table of values for specified runs. The table of runs and values is what is needed in 99% of cases.  `select_runs` returns a list of Run SQLAlchemy objects. Manipulating over Run ORM objects usually leads to more queries. 
+- **better introspection**, results of select_values also has performance metrics and some other goodies. Not that it is needed for regular users, but
+  can help to figure out why something is slow. 
+
+### Dataset to practice on
 
 To experiment with the examples on this page, one can download daily recreated SQLite database:
 https://halldweb.jlab.org/dist/rcdb.sqlite
